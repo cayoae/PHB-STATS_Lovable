@@ -1,5 +1,8 @@
 body {
   margin: 0;
+  /* --- ADD THIS LINE --- */
+  background-color: #ffffff; /* Sets the desired dark background for the entire page */
+
   font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
     'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
     sans-serif;
