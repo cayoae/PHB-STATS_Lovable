@@ -1,7 +1,7 @@
+import logoImage from './assets/Logo.jpeg';
 import React, { useState, useEffect, useMemo } from 'react';
-import logoImage from './assets/Logo.jpeg'; // Make sure you have this import for the logo
 
-// NOTE: No changes are needed in the child components.
+// NOTE: No changes are needed in StatBarChart or CompactStatView components.
 const StatBarChart = ({ stats, line }) => {
   if (line === null || isNaN(line)) {
     return <div className="w-full bg-gray-800 p-4 rounded-lg mt-2 h-48 flex items-center justify-center text-gray-500">Enter a valid line to see chart.</div>;
@@ -87,10 +87,7 @@ function App() {
   const [playersData, setPlayersData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
-  // --- CHANGE #1: State now holds a Set of IDs instead of a single ID ---
-  const [expandedPlayerIds, setExpandedPlayerIds] = useState(new Set());
-  
+  const [activePlayerId, setActivePlayerId] = useState(null);
   const [manualLines, setManualLines] = useState({});
   const [teams, setTeams] = useState(['All Teams']);
   const [searchTerm, setSearchTerm] = useState('');
@@ -162,17 +159,8 @@ function App() {
     return playersWithHitRate.sort((a, b) => b.hitRate - a.hitRate);
   }, [playersData, statType, gameFilter, searchTerm, selectedTeam, manualLines]);
 
-  // --- CHANGE #2: Click handler now adds/removes IDs from the Set ---
   const handlePlayerClick = (playerId) => {
-    setExpandedPlayerIds(prevIds => {
-      const newIds = new Set(prevIds); // Create a new copy to avoid mutation
-      if (newIds.has(playerId)) {
-        newIds.delete(playerId); // If it's already there, remove it (collapse)
-      } else {
-        newIds.add(playerId); // If it's not there, add it (expand)
-      }
-      return newIds;
-    });
+    setActivePlayerId(prevId => (prevId === playerId ? null : playerId));
   };
 
   const handleManualLineChange = (playerId, value) => {
@@ -197,16 +185,19 @@ function App() {
 
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8">
-      
-      <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-        <img src={logoImage} alt="PHBStats Logo" className="w-48 rounded-full" />
-        <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
-        <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
-          <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            {teams.map(team => <option key={team} value={team}>{team}</option>)}
-          </select>
-        </div>
+      <header className="text-center mb-8">
+        {/* --- ADD THIS IMG TAG --- */}
+        <img src={logoImage} alt="PHBStats Logo" className="mx-auto mb- w-48 rounded-full" />
+
+        <h1 className="text-3xl md:text-4xl font-bold text-white">NBA Player Prop Analyzer</h1>
+        <p className="text-gray-400 mt-2">Find trends in player performance vs. their simulated lines.</p>
+      </header>
+
+      <div className="bg-gray-800 p-4 rounded-lg mb-4 flex flex-col md:flex-row gap-4">
+        <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+          {teams.map(team => <option key={team} value={team}>{team}</option>)}
+        </select>
       </div>
 
       <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
@@ -244,9 +235,7 @@ function App() {
           <div className="text-right col-span-1">HIT RATE</div>
         </div>
         {sortedPlayers.map(player => {
-          // --- CHANGE #3: isExpanded now checks if the ID is in the Set ---
-          const isExpanded = expandedPlayerIds.has(player.Player_ID);
-          
+          const isExpanded = activePlayerId === player.Player_ID;
           const originalLine = player[`line_${statType}`];
           const manualLine = manualLines[player.Player_ID];
           const currentLine = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
@@ -272,8 +261,12 @@ function App() {
               {isExpanded && (
                 <div className="px-4 pb-4 relative">
                   
+                  {/* --- RESPONSIVE SLIDER CONTROLS --- */}
                   <div className="mb-4">
+                    {/* This flex container will wrap on small screens and stay in a row on medium+ screens */}
                     <div className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+                      
+                      {/* Label and Number Input are grouped */}
                       <div className="flex items-center gap-2">
                         <label htmlFor={`line-input-${player.Player_ID}`} className="text-sm font-medium text-gray-400 shrink-0">Override Line:</label>
                         <input
@@ -287,6 +280,8 @@ function App() {
                           className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
+
+                      {/* Slider takes up remaining space and wraps to a new line on mobile */}
                       <input
                         type="range"
                         min={sliderMin}
@@ -295,6 +290,7 @@ function App() {
                         value={currentLine ?? 0}
                         onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
                         onClick={(e) => e.stopPropagation()}
+                        // On small screens, it takes full width. On medium+, it grows to fill available space.
                         className="custom-slider w-full md:flex-1"
                       />
                     </div>
