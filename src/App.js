@@ -1,7 +1,7 @@
-import logoImage from './assets/Logo.jpeg';
 import React, { useState, useEffect, useMemo } from 'react';
+import logoImage from './assets/Logo.jpeg'; // Make sure you have this import for the logo
 
-// NOTE: No changes are needed in StatBarChart or CompactStatView components.
+// NOTE: No changes are needed in the child components.
 const StatBarChart = ({ stats, line }) => {
   if (line === null || isNaN(line)) {
     return <div className="w-full bg-gray-800 p-4 rounded-lg mt-2 h-48 flex items-center justify-center text-gray-500">Enter a valid line to see chart.</div>;
@@ -87,7 +87,9 @@ function App() {
   const [playersData, setPlayersData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [activePlayerId, setActivePlayerId] = useState(null);
+  
+  const [expandedPlayerIds, setExpandedPlayerIds] = useState(new Set());
+  
   const [manualLines, setManualLines] = useState({});
   const [teams, setTeams] = useState(['All Teams']);
   const [searchTerm, setSearchTerm] = useState('');
@@ -95,6 +97,23 @@ function App() {
   const [statType, setStatType] = useState('PTS');
   const [gameFilter, setGameFilter] = useState(10);
   const [viewMode, setViewMode] = useState('chart');
+
+  const TEAM_STYLES = {
+    'ATL': { background: 'bg-[#C8102E]', text: 'text-white', border: 'border-transparent' },
+    'CHI': { background: 'bg-[#418FDE]', text: 'text-white', border: 'border-transparent' },
+    'CONN': { background: 'bg-[#F15524]', text: 'text-black', border: 'border-transparent' },
+    'IND': { background: 'bg-[#002D62]', text: 'text-white', border: 'border-white/50' },
+    'NY':  { background: 'bg-[#00A391]', text: 'text-white', border: 'border-transparent' },
+    'WSH': { background: 'bg-[#002B5C]', text: 'text-white', border: 'border-white/50' },
+    'DAL': { background: 'bg-[#87CEEB]', text: 'text-black', border: 'border-transparent' },
+    'GS':  { background: 'bg-[#FDB927]', text: 'text-black', border: 'border-transparent' },
+    'LV':  { background: 'bg-[#000000]', text: 'text-white', border: 'border-white/50' },
+    'LA':  { background: 'bg-[#702F8A]', text: 'text-white', border: 'border-transparent' },
+    'MIN': { background: 'bg-[#005083]', text: 'text-white', border: 'border-white/50' },
+    'PHX': { background: 'bg-[#E56020]', text: 'text-white', border: 'border-transparent' },
+    'SEA': { background: 'bg-[#007A33]', text: 'text-white', border: 'border-transparent' },
+  };
+  const DEFAULT_TEAM_STYLE = { background: 'bg-gray-600', text: 'text-white', border: 'border-transparent' };
 
   const STAT_TYPES = [
     { key: 'PTS', label: 'Points' },
@@ -160,7 +179,15 @@ function App() {
   }, [playersData, statType, gameFilter, searchTerm, selectedTeam, manualLines]);
 
   const handlePlayerClick = (playerId) => {
-    setActivePlayerId(prevId => (prevId === playerId ? null : playerId));
+    setExpandedPlayerIds(prevIds => {
+      const newIds = new Set(prevIds);
+      if (newIds.has(playerId)) {
+        newIds.delete(playerId);
+      } else {
+        newIds.add(playerId);
+      }
+      return newIds;
+    });
   };
 
   const handleManualLineChange = (playerId, value) => {
@@ -177,27 +204,24 @@ function App() {
   };
 
   if (loading) {
-    return <div className="min-h-screen flex items-center justify-center text-xl">Loading Player Data...</div>;
+    return <div className="min-h-screen bg-gray-900 flex items-center justify-center text-xl text-white">Loading Player Data...</div>;
   }
   if (error) {
-    return <div className="min-h-screen flex items-center justify-center text-red-500 p-8">{error}</div>;
+    return <div className="min-h-screen bg-gray-900 flex items-center justify-center text-red-500 p-8">{error}</div>;
   }
 
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8">
-      <header className="text-center mb-8">
-        {/* --- ADD THIS IMG TAG --- */}
-        <img src={logoImage} alt="PHBStats Logo" className="mx-auto mb- w-48 rounded-full" />
-
-        <h1 className="text-3xl md:text-4xl font-bold text-white">NBA Player Prop Analyzer</h1>
-        <p className="text-gray-400 mt-2">Find trends in player performance vs. their simulated lines.</p>
-      </header>
-
-      <div className="bg-gray-800 p-4 rounded-lg mb-4 flex flex-col md:flex-row gap-4">
-        <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-        <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-          {teams.map(team => <option key={team} value={team}>{team}</option>)}
-        </select>
+      
+      <div className="flex flex-col items-center text-center gap-y-6 mb-8">
+        <img src={logoImage} alt="PHBStats Logo" className="w-48 rounded-full" />
+        <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
+        <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+          <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+          <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            {teams.map(team => <option key={team} value={team}>{team}</option>)}
+          </select>
+        </div>
       </div>
 
       <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
@@ -229,28 +253,48 @@ function App() {
       </div>
       
       <div className="space-y-3">
+        {/* --- UPDATED HEADER GRID LAYOUT --- */}
         <div className="grid grid-cols-3 gap-4 px-4 py-2 text-xs md:text-sm font-semibold text-gray-400 border-b border-gray-700">
           <div className="col-span-1">PLAYER</div>
           <div className="text-center col-span-1">LINE</div>
           <div className="text-right col-span-1">HIT RATE</div>
         </div>
         {sortedPlayers.map(player => {
-          const isExpanded = activePlayerId === player.Player_ID;
+          const isExpanded = expandedPlayerIds.has(player.Player_ID);
           const originalLine = player[`line_${statType}`];
           const manualLine = manualLines[player.Player_ID];
           const currentLine = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
-          
           const statsHistory = player[`last_10_${statType}`] || [];
           const relevantGames = statsHistory.slice(-gameFilter);
-          const minStat = relevantGames.length > 0 ? Math.min(...relevantGames, currentLine) : 0;
-          const maxStat = relevantGames.length > 0 ? Math.max(...relevantGames, currentLine) : 50;
-          const sliderMin = Math.max(0, Math.floor(minStat - 5));
-          const sliderMax = Math.ceil(maxStat + 5);
+          const sliderMin = relevantGames.length > 0 ? Math.max(0, Math.floor(Math.min(...relevantGames, currentLine) - 5)) : 0;
+          const sliderMax = relevantGames.length > 0 ? Math.ceil(Math.max(...relevantGames, currentLine) + 5) : 50;
+          
+          const teamStyle = TEAM_STYLES[player.TeamAbbr] || DEFAULT_TEAM_STYLE;
+          
+          const nameParts = player.PlayerName.split(' ');
+          const firstName = nameParts[0];
+          const lastName = nameParts.slice(1).join(' ');
           
           return (
             <div key={player.Player_ID} className="bg-gray-800 rounded-lg shadow-md transition hover:bg-gray-700">
+              {/* --- UPDATED PLAYER ROW GRID LAYOUT --- */}
               <div className="grid grid-cols-3 gap-4 items-center p-4 cursor-pointer" onClick={() => handlePlayerClick(player.Player_ID)}>
-                <div className="font-semibold text-white col-span-1 truncate">{player.PlayerName}</div>
+                
+                <div className="col-span-1">
+                  <div className="font-semibold text-white leading-tight">{firstName}</div>
+                  <div className="flex items-center gap-2 mt-1">
+                    {lastName && <div className="text-sm text-gray-300 leading-tight">{lastName}</div>}
+                    {player.TeamAbbr && (
+                      <span className={
+                        `text-xs font-semibold px-1.5 py-0.5 rounded-md border 
+                         ${teamStyle.background} ${teamStyle.text} ${teamStyle.border}`
+                      }>
+                        {player.TeamAbbr}
+                      </span>
+                    )}
+                  </div>
+                </div>
+                
                 <div className="text-center font-mono text-lg text-blue-400 col-span-1">
                   {currentLine !== null ? currentLine.toFixed(1) : 'N/A'}
                 </div>
@@ -261,12 +305,8 @@ function App() {
               {isExpanded && (
                 <div className="px-4 pb-4 relative">
                   
-                  {/* --- RESPONSIVE SLIDER CONTROLS --- */}
                   <div className="mb-4">
-                    {/* This flex container will wrap on small screens and stay in a row on medium+ screens */}
                     <div className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
-                      
-                      {/* Label and Number Input are grouped */}
                       <div className="flex items-center gap-2">
                         <label htmlFor={`line-input-${player.Player_ID}`} className="text-sm font-medium text-gray-400 shrink-0">Override Line:</label>
                         <input
@@ -280,8 +320,6 @@ function App() {
                           className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
                         />
                       </div>
-
-                      {/* Slider takes up remaining space and wraps to a new line on mobile */}
                       <input
                         type="range"
                         min={sliderMin}
@@ -290,7 +328,6 @@ function App() {
                         value={currentLine ?? 0}
                         onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
                         onClick={(e) => e.stopPropagation()}
-                        // On small screens, it takes full width. On medium+, it grows to fill available space.
                         className="custom-slider w-full md:flex-1"
                       />
                     </div>
