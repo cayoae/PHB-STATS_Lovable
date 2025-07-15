@@ -1,5 +1,6 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import logoImage from './assets/Logo.jpeg'; // Make sure you have this import for the logo
+import Sidebar from './Sidebar'; // Import the Sidebar component
 
 // NOTE: No changes are needed in the child components.
 const StatBarChart = ({ stats, line }) => {
@@ -87,9 +88,14 @@ function App() {
   const [playersData, setPlayersData] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  
+
   const [expandedPlayerIds, setExpandedPlayerIds] = useState(new Set());
-  
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false); // New state for sidebar
+
+  const toggleSidebar = () => { // Function to toggle sidebar state
+    setIsSidebarOpen(!isSidebarOpen);
+  };
+
   const [manualLines, setManualLines] = useState({});
   const [teams, setTeams] = useState(['All Teams']);
   const [searchTerm, setSearchTerm] = useState('');
@@ -111,7 +117,7 @@ function App() {
     'LA':  { background: 'bg-[#702F8A]', text: 'text-white', border: 'border-transparent' },
     'MIN': { background: 'bg-[#005083]', text: 'text-white', border: 'border-white/50' },
     'PHX': { background: 'bg-[#E56020]', text: 'text-white', border: 'border-transparent' },
-    'SEA': { background: 'bg-[#007A33]', text: 'text-white', border: 'border-transparent' },
+    'SEA': { background: 'bg-[#007A33]', text: 'text-white', border: 'border-white/50' },
   };
   const DEFAULT_TEAM_STYLE = { background: 'bg-gray-600', text: 'text-white', border: 'border-transparent' };
 
@@ -210,139 +216,167 @@ function App() {
     return <div className="min-h-screen bg-gray-900 flex items-center justify-center text-red-500 p-8">{error}</div>;
   }
 
-  return (
-    <div className="max-w-4xl mx-auto p-4 md:p-8">
-      
-      <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-        <img src={logoImage} alt="PHBStats Logo" className="w-48 rounded-full" />
-        <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
-        <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
-          <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-          <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-            {teams.map(team => <option key={team} value={team}>{team}</option>)}
-          </select>
-        </div>
-      </div>
+  // Define sidebar width for calculations
+  const sidebarWidth = 64; // w-64 in Tailwind is 16rem = 256px.
 
-      <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
-        <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-          <span className="text-sm font-medium text-gray-400 pl-2">STAT:</span>
-          {STAT_TYPES.map(type => (
-            <button key={type.key} onClick={() => setStatType(type.key)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${statType === type.key ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
-              {type.label}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-          <span className="text-sm font-medium text-gray-400 pl-2">HISTORY:</span>
-          {[10, 5].map(num => (
-            <button key={num} onClick={() => setGameFilter(num)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${gameFilter === num ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
-              Last {num}
-            </button>
-          ))}
-        </div>
-        <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-          <span className="text-sm font-medium text-gray-400 pl-2">VIEW:</span>
-          <button onClick={() => setViewMode('chart')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'chart' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
-            Chart
-          </button>
-          <button onClick={() => setViewMode('compact')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'compact' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
-            Compact
-          </button>
-        </div>
-      </div>
-      
-      <div className="space-y-3">
-        {/* --- UPDATED HEADER GRID LAYOUT --- */}
-        <div className="grid grid-cols-3 gap-4 px-4 py-2 text-xs md:text-sm font-semibold text-gray-400 border-b border-gray-700">
-          <div className="col-span-1">PLAYER</div>
-          <div className="text-center col-span-1">LINE</div>
-          <div className="text-right col-span-1">HIT RATE</div>
-        </div>
-        {sortedPlayers.map(player => {
-          const isExpanded = expandedPlayerIds.has(player.Player_ID);
-          const originalLine = player[`line_${statType}`];
-          const manualLine = manualLines[player.Player_ID];
-          const currentLine = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
-          const statsHistory = player[`last_10_${statType}`] || [];
-          const relevantGames = statsHistory.slice(-gameFilter);
-          const sliderMin = relevantGames.length > 0 ? Math.max(0, Math.floor(Math.min(...relevantGames, currentLine) - 5)) : 0;
-          const sliderMax = relevantGames.length > 0 ? Math.ceil(Math.max(...relevantGames, currentLine) + 5) : 50;
-          
-          const teamStyle = TEAM_STYLES[player.TeamAbbr] || DEFAULT_TEAM_STYLE;
-          
-          const nameParts = player.PlayerName.split(' ');
-          const firstName = nameParts[0];
-          const lastName = nameParts.slice(1).join(' ');
-          
-          return (
-            <div key={player.Player_ID} className="bg-gray-800 rounded-lg shadow-md transition hover:bg-gray-700">
-              {/* --- UPDATED PLAYER ROW GRID LAYOUT --- */}
-              <div className="grid grid-cols-3 gap-4 items-center p-4 cursor-pointer" onClick={() => handlePlayerClick(player.Player_ID)}>
-                
-                <div className="col-span-1">
-                  <div className="font-semibold text-white leading-tight">{firstName}</div>
-                  <div className="flex items-center gap-2 mt-1">
-                    {lastName && <div className="text-sm text-gray-300 leading-tight">{lastName}</div>}
-                    {player.TeamAbbr && (
-                      <span className={
-                        `text-xs font-semibold px-1.5 py-0.5 rounded-md border 
-                         ${teamStyle.background} ${teamStyle.text} ${teamStyle.border}`
-                      }>
-                        {player.TeamAbbr}
-                      </span>
-                    )}
-                  </div>
-                </div>
-                
-                <div className="text-center font-mono text-lg text-blue-400 col-span-1">
-                  {currentLine !== null ? currentLine.toFixed(1) : 'N/A'}
-                </div>
-                <div className="text-right font-semibold text-lg col-span-1">
-                  {player.hitRate >= 0 ? (<span className={player.hitRate >= 50 ? 'text-green-400' : 'text-red-400'}>{player.hitRate.toFixed(0)}%</span>) : (<span className="text-gray-500">N/A</span>)}
-                </div>
-              </div>
-              {isExpanded && (
-                <div className="px-4 pb-4 relative">
-                  
-                  <div className="mb-4">
-                    <div className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
-                      <div className="flex items-center gap-2">
-                        <label htmlFor={`line-input-${player.Player_ID}`} className="text-sm font-medium text-gray-400 shrink-0">Override Line:</label>
-                        <input
-                          id={`line-input-${player.Player_ID}`}
-                          type="number"
-                          step="0.5"
-                          placeholder="e.g. 25.5"
-                          value={manualLines[player.Player_ID] ?? ''}
-                          onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
-                          onClick={(e) => e.stopPropagation()}
-                          className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
-                        />
+  return (
+    // Outermost div for the entire application layout (sidebar + main content)
+    <div className="min-h-screen bg-gray-900 text-white flex">
+      {/* Hamburger button to open the sidebar, fixed positioning relative to viewport */}
+      <button
+        onClick={toggleSidebar}
+        // Conditionally apply left margin and a small right margin for spacing
+        className={`fixed top-4 p-2 rounded-md bg-gray-700 text-white focus:outline-none transition-all duration-300 ease-in-out z-50 ${
+          isSidebarOpen ? `left-${sidebarWidth} mr-4` : 'left-4' // Added mr-4 for spacing
+        }`}
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M4 6h16M4 12h16M4 18h16"></path>
+        </svg>
+      </button>
+
+      {/* Sidebar component */}
+      <Sidebar isOpen={isSidebarOpen} toggleSidebar={toggleSidebar} />
+
+      {/* Main content area, shifts based on sidebar state */}
+      <div className={`flex-1 transition-all duration-300 ease-in-out ${isSidebarOpen ? `ml-${sidebarWidth}` : 'ml-0'}`}>
+        {/* Container for your existing content, centered */}
+        <div className="max-w-4xl mx-auto p-4 md:p-8">
+
+          {/* This logo and description might be moved to the sidebar if they are navigational */}
+          <div className="flex flex-col items-center text-center gap-y-6 mb-8">
+            <img src={logoImage} alt="PHBStats Logo" className="w-48 rounded-full" />
+            <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
+            {/* The search and team filter might also move to the sidebar eventually */}
+            <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+              <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+              <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                {teams.map(team => <option key={team} value={team}>{team}</option>)}
+              </select>
+            </div>
+          </div>
+
+          <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
+            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+              <span className="text-sm font-medium text-gray-400 pl-2">STAT:</span>
+              {STAT_TYPES.map(type => (
+                <button key={type.key} onClick={() => setStatType(type.key)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${statType === type.key ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
+                  {type.label}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+              <span className="text-sm font-medium text-gray-400 pl-2">HISTORY:</span>
+              {[10, 5].map(num => (
+                <button key={num} onClick={() => setGameFilter(num)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${gameFilter === num ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
+                  Last {num}
+                </button>
+              ))}
+            </div>
+            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+              <span className="text-sm font-medium text-gray-400 pl-2">VIEW:</span>
+              <button onClick={() => setViewMode('chart')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'chart' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
+                Chart
+              </button>
+              <button onClick={() => setViewMode('compact')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'compact' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
+                Compact
+              </button>
+            </div>
+          </div>
+
+          <div className="space-y-3">
+            {/* --- UPDATED HEADER GRID LAYOUT --- */}
+            <div className="grid grid-cols-3 gap-4 px-4 py-2 text-xs md:text-sm font-semibold text-gray-400 border-b border-gray-700">
+              <div className="col-span-1">PLAYER</div>
+              <div className="text-center col-span-1">LINE</div>
+              <div className="text-right col-span-1">HIT RATE</div>
+            </div>
+            {sortedPlayers.map(player => {
+              const isExpanded = expandedPlayerIds.has(player.Player_ID);
+              const originalLine = player[`line_${statType}`];
+              const manualLine = manualLines[player.Player_ID];
+              const currentLine = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
+              const statsHistory = player[`last_10_${statType}`] || [];
+              const relevantGames = statsHistory.slice(-gameFilter);
+              const sliderMin = relevantGames.length > 0 ? Math.max(0, Math.floor(Math.min(...relevantGames, currentLine) - 5)) : 0;
+              const sliderMax = relevantGames.length > 0 ? Math.ceil(Math.max(...relevantGames, currentLine) + 5) : 50;
+
+              const teamStyle = TEAM_STYLES[player.TeamAbbr] || DEFAULT_TEAM_STYLE;
+
+              const nameParts = player.PlayerName.split(' ');
+              const firstName = nameParts[0];
+              const lastName = nameParts.slice(1).join(' ');
+
+              return (
+                <div key={player.Player_ID} className="bg-gray-800 rounded-lg shadow-md transition hover:bg-gray-700">
+                  {/* --- UPDATED PLAYER ROW GRID LAYOUT --- */}
+                  <div className="grid grid-cols-3 gap-4 items-center p-4 cursor-pointer" onClick={() => handlePlayerClick(player.Player_ID)}>
+
+                    <div className="col-span-1">
+                      <div className="font-semibold text-white leading-tight">{firstName}</div>
+                      <div className="flex items-center gap-2 mt-1">
+                        {lastName && <div className="text-sm text-gray-300 leading-tight">{lastName}</div>}
+                        {player.TeamAbbr && (
+                          <span className={
+                            `text-xs font-semibold px-1.5 py-0.5 rounded-md border
+                            ${teamStyle.background} ${teamStyle.text} ${teamStyle.border}`
+                          }>
+                            {player.TeamAbbr}
+                          </span>
+                        )}
                       </div>
-                      <input
-                        type="range"
-                        min={sliderMin}
-                        max={sliderMax}
-                        step="0.5"
-                        value={currentLine ?? 0}
-                        onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
-                        onClick={(e) => e.stopPropagation()}
-                        className="custom-slider w-full md:flex-1"
-                      />
+                    </div>
+
+                    <div className="text-center font-mono text-lg text-blue-400 col-span-1">
+                      {currentLine !== null ? currentLine.toFixed(1) : 'N/A'}
+                    </div>
+                    <div className="text-right font-semibold text-lg col-span-1">
+                      {player.hitRate >= 0 ? (<span className={player.hitRate >= 50 ? 'text-green-400' : 'text-red-400'}>{player.hitRate.toFixed(0)}%</span>) : (<span className="text-gray-500">N/A</span>)}
                     </div>
                   </div>
+                  {isExpanded && (
+                    <div className="px-4 pb-4 relative">
 
-                  {viewMode === 'chart' ? (
-                    <StatBarChart stats={relevantGames} line={currentLine} />
-                  ) : (
-                    <CompactStatView stats={relevantGames} line={currentLine} />
+                      <div className="mb-4">
+                        <div className="flex flex-wrap items-center justify-between gap-y-2 gap-x-4">
+                          <div className="flex items-center gap-2">
+                            <label htmlFor={`line-input-${player.Player_ID}`} className="text-sm font-medium text-gray-400 shrink-0">Override Line:</label>
+                            <input
+                              id={`line-input-${player.Player_ID}`}
+                              type="number"
+                              step="0.5"
+                              placeholder="e.g. 25.5"
+                              value={manualLines[player.Player_ID] ?? ''}
+                              onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
+                              onClick={(e) => e.stopPropagation()}
+                              className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500"
+                            />
+                          </div>
+                          <input
+                            type="range"
+                            min={sliderMin}
+                            max={sliderMax}
+                            step="0.5"
+                            value={currentLine ?? 0}
+                            onChange={(e) => handleManualLineChange(player.Player_ID, e.target.value)}
+                            onClick={(e) => e.stopPropagation()}
+                            className="custom-slider w-full md:flex-1"
+                          />
+                        </div>
+                      </div>
+
+                      {viewMode === 'chart' ? (
+                        <StatBarChart stats={relevantGames} line={currentLine} />
+                      ) : (
+                        <CompactStatView stats={relevantGames} line={currentLine} />
+                      )}
+                    </div>
                   )}
                 </div>
-              )}
-            </div>
-          );
-        })}
+              );
+            })}
+          </div>
+        </div>
       </div>
     </div>
   );
