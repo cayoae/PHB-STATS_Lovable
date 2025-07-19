@@ -257,10 +257,10 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
       {/* User Profile Section at the bottom */}
       <div className="mt-auto pt-4 border-t border-gray-700">
         <div className="flex items-center gap-3 text-white">
-          <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-lg">A</div>
+          <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-lg">P</div>
           <div>
-            <div className="font-semibold">Alex Morgan</div>
-            <div className="text-sm text-gray-400">Plano All-Pro</div>
+            <div className="font-semibold">PHB-Master</div>
+            <div className="text-sm text-gray-400">Plano Pro</div>
           </div>
         </div>
       </div>
