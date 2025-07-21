@@ -1,0 +1,249 @@
+﻿match_id,game_date,league_name,team_name,opponent_name,is_home,goals_scored,goals_conceded,shots_total_for,shots_total_against,shots_on_target_for,shots_on_target_against,corners_for,corners_against,yellow_cards_for,yellow_cards_against,red_cards_for,red_cards_against,total_cards_for,total_cards_against,goals_1h_for,goals_1h_against,goals_2h_for,goals_2h_against,yellow_cards_1h_for,yellow_cards_1h_against,yellow_cards_2h_for,yellow_cards_2h_against,red_cards_1h_for,red_cards_1h_against,red_cards_2h_for,red_cards_2h_against
+3529375b,2025-03-29,Campeonato Brasileiro Série A,Grêmio,Atlético Mineiro,1,2,1,12,22,5,7,1,11,4,0,0,0,4,0,2,0,0,1,2,0,2,0,0,0,0,0
+ee8a55d4,2025-03-29,Campeonato Brasileiro Série A,Juventude,Vitória,1,2,0,9,14,4,5,3,5,3,4,0,0,3,4,1,0,1,0,2,2,1,2,0,0,0,0
+56ef8794,2025-03-29,Campeonato Brasileiro Série A,Fortaleza,Fluminense,1,2,0,5,15,3,1,4,5,1,0,0,0,1,0,2,0,0,0,0,0,1,0,0,0,0,0
+384fc731,2025-03-29,Campeonato Brasileiro Série A,Cruzeiro,Mirassol,1,2,1,8,15,2,5,2,6,4,3,0,0,4,3,2,1,0,0,2,1,2,2,0,0,0,0
+3014cdf2,2025-03-29,Campeonato Brasileiro Série A,São Paulo,Sport Recife,1,0,0,15,8,3,1,6,2,0,2,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0
+44e47b4d,2025-03-29,Campeonato Brasileiro Série A,Flamengo,Internacional,1,1,1,19,5,5,1,4,2,2,4,0,0,2,4,0,1,1,0,0,1,2,3,0,0,0,0
+02fc4821,2025-03-30,Campeonato Brasileiro Série A,Palmeiras,Botafogo (RJ),1,0,0,13,13,3,5,2,2,3,3,0,0,3,3,0,0,0,0,1,0,2,3,0,0,0,0
+716a80bb,2025-03-30,Campeonato Brasileiro Série A,Vasco da Gama,Santos,1,2,1,12,11,5,2,2,3,1,1,0,0,1,1,0,1,2,0,1,0,0,1,0,0,0,0
+681a52fe,2025-03-30,Campeonato Brasileiro Série A,Bahia,Corinthians,1,1,1,14,9,5,4,3,5,4,2,1,0,5,2,1,0,0,1,1,0,2,2,0,0,0,0
+a5031685,2025-03-31,Campeonato Brasileiro Série A,Red Bull Bragantino,Ceará,1,2,2,18,13,7,6,9,2,1,3,0,0,1,3,1,2,1,0,1,1,0,2,0,0,0,0
+2a0c252e,2025-04-05,Campeonato Brasileiro Série A,Corinthians,Vasco da Gama,1,3,0,6,10,3,3,1,4,3,2,0,0,3,2,2,0,0,0,1,1,2,1,0,0,0,0
+b942ca8a,2025-04-05,Campeonato Brasileiro Série A,Ceará,Grêmio,1,2,0,11,12,5,3,3,10,1,3,0,0,1,3,0,0,1,0,0,2,1,1,0,0,0,0
+9355b5dd,2025-04-05,Campeonato Brasileiro Série A,Botafogo (RJ),Juventude,1,2,0,16,14,6,3,3,3,2,3,0,0,2,3,1,0,1,0,1,2,1,1,0,0,0,0
+938f1426,2025-04-06,Campeonato Brasileiro Série A,Fluminense,Red Bull Bragantino,1,2,1,15,17,4,5,6,6,1,0,0,0,1,0,1,0,1,1,1,0,0,0,0,0,0,0
+06a6419c,2025-04-06,Campeonato Brasileiro Série A,Atlético Mineiro,São Paulo,1,0,0,25,6,6,4,12,4,2,3,1,1,3,4,0,0,0,0,1,1,0,2,0,0,0,1
+8aacc798,2025-04-06,Campeonato Brasileiro Série A,Vitória,Flamengo,1,1,2,5,14,3,7,2,6,0,0,0,0,0,0,0,0,1,2,0,0,0,0,0,0,0,0
+3f5b0373,2025-04-06,Campeonato Brasileiro Série A,Sport Recife,Palmeiras,1,1,2,9,5,2,2,6,3,6,4,0,0,6,4,1,0,0,0,3,3,3,1,0,0,0,0
+c9baef15,2025-04-06,Campeonato Brasileiro Série A,Mirassol,Fortaleza,1,1,1,20,7,5,3,8,1,2,3,0,0,2,3,0,1,1,0,1,2,1,1,0,0,0,0
+70ed189c,2025-04-06,Campeonato Brasileiro Série A,Internacional,Cruzeiro,1,3,0,24,6,10,1,9,2,1,1,0,1,1,2,2,0,1,0,0,1,1,0,0,1,0,0
+73e7fb1b,2025-04-06,Campeonato Brasileiro Série A,Santos,Bahia,1,2,2,22,10,6,3,9,3,5,2,0,0,5,2,0,1,2,1,1,0,4,2,0,0,0,0
+9fe62003,2025-04-12,Campeonato Brasileiro Série A,Juventude,Ceará,1,2,1,17,8,3,2,4,3,1,3,0,0,1,3,1,1,1,0,1,0,0,3,0,0,0,0
+7069448d,2025-04-12,Campeonato Brasileiro Série A,Red Bull Bragantino,Botafogo (RJ),1,1,0,10,12,3,2,3,8,3,2,0,0,3,2,1,0,0,0,0,0,3,2,0,0,0,0
+38f6a65e,2025-04-12,Campeonato Brasileiro Série A,Palmeiras,Corinthians,1,2,0,13,8,5,1,1,3,6,5,0,0,6,5,2,0,0,0,5,4,1,1,0,0,0,0
+e86bb1e9,2025-04-12,Campeonato Brasileiro Série A,Vasco da Gama,Sport Recife,1,3,1,10,18,6,2,1,10,3,1,0,0,3,1,2,0,1,0,0,1,3,0,0,0,0,0
+82a48f2c,2025-04-13,Campeonato Brasileiro Série A,Bahia,Mirassol,1,1,1,17,5,2,3,10,2,2,5,0,0,2,5,1,1,0,0,0,2,2,3,0,0,0,0
+471380e2,2025-04-13,Campeonato Brasileiro Série A,Grêmio,Flamengo,1,0,2,10,8,2,4,3,4,1,2,0,0,1,2,0,1,0,1,1,1,0,1,0,0,0,0
+9236c7ca,2025-04-13,Campeonato Brasileiro Série A,São Paulo,Cruzeiro,1,1,1,11,15,2,2,4,6,5,6,0,0,5,6,0,0,1,1,1,1,4,5,0,0,0,0
+0b9c5964,2025-04-13,Campeonato Brasileiro Série A,Fluminense,Santos,1,1,0,13,4,4,1,3,3,2,3,0,0,2,3,0,0,1,0,1,2,1,2,0,0,0,0
+f9811b98,2025-04-13,Campeonato Brasileiro Série A,Fortaleza,Internacional,1,0,0,10,9,1,1,5,5,4,2,0,0,4,2,0,0,0,0,1,0,4,2,0,0,1,0
+d1eeed49,2025-04-13,Campeonato Brasileiro Série A,Atlético Mineiro,Vitória,1,2,2,35,9,10,4,16,3,2,3,0,0,2,3,0,0,2,2,1,1,1,2,0,0,0,0
+adb4aff1,2025-04-15,Campeonato Brasileiro Série A,Ceará,Vasco da Gama,1,2,1,11,11,2,3,1,2,3,4,0,0,3,4,1,0,1,1,2,3,1,1,0,0,0,0
+a472f8b4,2025-04-16,Campeonato Brasileiro Série A,Botafogo (RJ),São Paulo,1,2,2,23,14,8,4,9,4,0,4,0,0,0,4,1,2,1,0,0,0,0,4,0,0,0,0
+ebd33aaf,2025-04-16,Campeonato Brasileiro Série A,Sport Recife,Red Bull Bragantino,1,0,1,21,16,6,7,9,3,3,2,0,0,3,2,0,1,0,0,2,1,1,1,0,0,0,0
+18337c20,2025-04-16,Campeonato Brasileiro Série A,Mirassol,Grêmio,1,4,1,10,16,5,6,2,7,2,4,0,0,2,4,1,0,2,1,0,2,2,2,0,0,0,0
+621f755e,2025-04-16,Campeonato Brasileiro Série A,Corinthians,Fluminense,1,0,2,10,7,2,3,7,4,2,2,0,0,2,2,0,0,0,1,0,1,2,1,0,0,0,0
+93e04eed,2025-04-16,Campeonato Brasileiro Série A,Internacional,Palmeiras,1,0,1,11,12,2,4,1,6,0,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0
+1c1074ee,2025-04-16,Campeonato Brasileiro Série A,Flamengo,Juventude,1,6,0,17,4,7,1,6,0,1,1,0,0,1,1,3,0,3,0,0,0,1,1,0,0,0,0
+81ffdb31,2025-04-16,Campeonato Brasileiro Série A,Santos,Atlético Mineiro,1,2,0,11,16,5,4,3,6,3,3,0,0,3,3,2,0,0,0,0,1,3,2,0,0,0,0
+a1b04722,2025-04-16,Campeonato Brasileiro Série A,Vitória,Fortaleza,1,2,1,15,9,8,4,5,5,1,1,0,0,1,1,1,0,1,1,1,0,0,1,0,0,0,0
+e3e97af5,2025-04-17,Campeonato Brasileiro Série A,Cruzeiro,Bahia,1,3,0,13,7,6,1,4,5,5,2,0,0,5,2,1,0,2,0,0,1,5,1,0,0,0,0
+90f18b8d,2025-04-19,Campeonato Brasileiro Série A,Corinthians,Sport Recife,1,2,1,17,10,4,2,5,4,3,2,0,0,3,2,0,1,2,0,0,1,3,1,0,0,0,0
+b4070bcd,2025-04-19,Campeonato Brasileiro Série A,Vasco da Gama,Flamengo,1,0,0,6,17,1,7,2,11,2,1,0,0,2,1,0,0,0,0,1,0,1,1,0,0,0,0
+037aaafd,2025-04-19,Campeonato Brasileiro Série A,Grêmio,Internacional,1,1,1,8,13,2,4,3,7,5,3,0,0,5,3,0,0,0,0,3,2,3,1,0,0,0,0
+9ea1aaf5,2025-04-20,Campeonato Brasileiro Série A,Juventude,Mirassol,1,2,2,19,24,6,5,5,3,2,2,0,0,2,2,2,1,0,0,1,0,1,2,0,0,0,0
+b4575798,2025-04-20,Campeonato Brasileiro Série A,Atlético Mineiro,Botafogo (RJ),1,1,0,13,7,6,2,8,4,3,2,0,1,3,3,0,0,1,0,0,0,3,2,0,0,0,1
+9fd8baa3,2025-04-20,Campeonato Brasileiro Série A,São Paulo,Santos,1,2,1,6,14,3,2,5,5,7,3,0,0,7,3,2,0,0,0,2,1,5,2,0,0,0,0
+c33f957d,2025-04-20,Campeonato Brasileiro Série A,Fortaleza,Palmeiras,1,1,2,12,6,3,3,8,2,1,1,0,0,1,1,0,1,1,1,1,0,0,1,0,0,0,0
+6b8d51d0,2025-04-20,Campeonato Brasileiro Série A,Fluminense,Vitória,1,1,1,11,7,5,3,6,4,0,1,0,0,0,1,1,0,0,1,0,0,0,1,0,0,0,0
+387d2c8b,2025-04-20,Campeonato Brasileiro Série A,Red Bull Bragantino,Cruzeiro,1,1,0,20,12,6,3,4,9,2,3,0,0,2,3,1,0,0,0,1,2,1,1,0,0,0,0
+ab6726cc,2025-04-21,Campeonato Brasileiro Série A,Bahia,Ceará,1,1,0,12,10,3,2,3,4,2,4,0,0,2,4,0,0,0,0,0,1,2,3,0,0,0,0
+1d9cc7af,2025-04-26,Campeonato Brasileiro Série A,Internacional,Juventude,1,3,1,13,4,7,1,9,2,1,2,0,0,1,2,2,1,1,0,1,1,0,1,0,0,0,0
+7d5c5115,2025-04-26,Campeonato Brasileiro Série A,Mirassol,Atlético Mineiro,1,2,2,20,15,6,5,9,7,3,2,0,0,3,2,1,0,1,1,1,1,2,1,0,0,0,0
+7628e3f2,2025-04-26,Campeonato Brasileiro Série A,Ceará,São Paulo,1,1,1,7,14,2,4,3,2,2,5,0,0,2,5,1,1,0,0,0,1,2,4,0,0,0,0
+235256b9,2025-04-26,Campeonato Brasileiro Série A,Sport Recife,Fortaleza,1,0,0,16,11,8,1,6,6,0,4,0,1,0,5,0,0,0,0,0,0,0,3,0,0,0,0
+d920405a,2025-04-26,Campeonato Brasileiro Série A,Botafogo (RJ),Fluminense,1,2,0,15,8,7,1,6,3,4,4,0,0,4,4,1,0,1,0,2,1,2,3,0,0,0,0
+ead21e28,2025-04-27,Campeonato Brasileiro Série A,Flamengo,Corinthians,1,4,0,16,8,5,2,10,3,2,1,0,0,2,1,3,0,0,0,1,1,1,0,0,0,0,0
+dfbbbd4b,2025-04-27,Campeonato Brasileiro Série A,Vitória,Grêmio,1,1,1,14,11,3,8,6,2,4,1,0,0,4,1,0,1,1,0,1,1,3,0,0,0,0,0
+a65536c8,2025-04-27,Campeonato Brasileiro Série A,Cruzeiro,Vasco da Gama,1,1,0,11,15,4,5,4,8,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0,0
+9f132295,2025-04-27,Campeonato Brasileiro Série A,Palmeiras,Bahia,1,0,1,21,11,1,5,6,4,1,2,0,0,1,2,0,0,0,1,0,0,1,2,0,0,0,0
+e72b8dcc,2025-04-27,Campeonato Brasileiro Série A,Santos,Red Bull Bragantino,1,1,2,19,16,3,6,6,10,2,5,0,0,2,5,0,0,1,2,1,3,1,2,0,0,0,0
+25ce23b0,2025-05-02,Campeonato Brasileiro Série A,São Paulo,Fortaleza,1,0,0,13,17,3,1,5,13,2,2,0,0,2,2,0,0,0,0,1,0,1,2,0,0,0,0
+67196671,2025-05-03,Campeonato Brasileiro Série A,Corinthians,Internacional,1,4,2,21,8,8,4,3,7,3,3,0,1,3,4,1,2,2,0,0,0,3,2,0,0,0,0
+be373978,2025-05-03,Campeonato Brasileiro Série A,Ceará,Vitória,1,1,0,18,12,8,3,3,3,0,3,0,0,0,3,0,0,1,0,0,1,0,2,0,0,0,0
+b79c2c41,2025-05-03,Campeonato Brasileiro Série A,Fluminense,Sport Recife,1,2,1,20,11,8,5,10,6,1,5,0,0,1,5,0,1,2,0,0,0,1,5,0,0,0,0
+ffe5eaa2,2025-05-03,Campeonato Brasileiro Série A,Bahia,Botafogo (RJ),1,1,0,9,16,2,4,3,3,3,3,0,0,3,3,1,0,0,0,2,1,1,3,0,0,0,0
+4159da96,2025-05-04,Campeonato Brasileiro Série A,Grêmio,Santos,1,1,0,8,13,3,1,3,6,4,3,0,0,4,3,0,0,1,0,1,2,4,1,0,0,0,0
+412cd8c9,2025-05-04,Campeonato Brasileiro Série A,Vasco da Gama,Palmeiras,1,0,1,13,16,4,2,7,11,2,0,0,0,2,0,0,0,0,1,0,0,2,0,0,0,0,0
+c8fe4906,2025-05-04,Campeonato Brasileiro Série A,Cruzeiro,Flamengo,1,2,1,16,6,10,4,6,5,4,2,0,0,4,2,1,1,1,0,1,0,3,2,0,0,0,0
+1afc9e24,2025-05-05,Campeonato Brasileiro Série A,Red Bull Bragantino,Mirassol,1,1,0,15,12,4,3,4,4,2,3,0,0,2,3,0,0,1,0,0,1,2,2,0,0,0,0
+0fc999ff,2025-05-05,Campeonato Brasileiro Série A,Juventude,Atlético Mineiro,1,0,1,13,26,5,6,3,5,2,2,0,0,2,2,0,0,0,0,0,1,2,1,0,0,0,0
+f48b8356,2025-05-10,Campeonato Brasileiro Série A,Fortaleza,Juventude,1,5,0,20,4,13,1,5,4,3,4,0,0,3,4,1,0,4,0,1,2,2,2,0,0,0,0
+6999727a,2025-05-10,Campeonato Brasileiro Série A,Grêmio,Red Bull Bragantino,1,1,1,16,11,3,3,6,4,1,3,0,0,1,3,0,0,1,1,0,0,1,3,0,0,0,0
+dfcb030f,2025-05-10,Campeonato Brasileiro Série A,Vitória,Vasco da Gama,1,2,1,12,16,4,5,6,3,1,3,1,0,2,3,0,1,2,0,1,1,0,2,1,0,0,0
+ff8cc6c7,2025-05-10,Campeonato Brasileiro Série A,Mirassol,Corinthians,1,2,1,13,9,5,2,4,5,2,5,0,0,2,5,0,1,2,0,2,1,0,4,0,0,0,0
+a49ba761,2025-05-10,Campeonato Brasileiro Série A,Flamengo,Bahia,1,1,0,14,6,4,2,8,2,0,1,1,0,1,1,1,0,0,0,0,0,0,1,0,0,1,0
+1f0dd82c,2025-05-11,Campeonato Brasileiro Série A,Sport Recife,Cruzeiro,1,0,4,11,17,4,6,7,4,1,0,0,0,1,0,0,2,0,1,0,0,1,0,0,0,0,0
+1c942a9c,2025-05-11,Campeonato Brasileiro Série A,Atlético Mineiro,Fluminense,1,3,2,14,5,5,2,10,0,2,2,0,0,2,2,0,0,3,2,1,1,1,1,0,0,0,0
+dbec0619,2025-05-11,Campeonato Brasileiro Série A,Palmeiras,São Paulo,1,1,0,17,6,4,2,10,1,1,2,0,0,1,2,0,0,1,0,0,1,1,1,0,0,0,0
+ffe50068,2025-05-11,Campeonato Brasileiro Série A,Botafogo (RJ),Internacional,1,4,0,12,19,5,5,2,7,0,1,0,0,0,1,2,0,2,0,0,1,0,0,0,0,0,0
+ad29a324,2025-05-12,Campeonato Brasileiro Série A,Santos,Ceará,1,0,0,14,13,1,6,9,6,1,2,0,0,1,2,0,0,0,0,1,0,0,2,0,0,0,0
+61a0b076,2025-05-17,Campeonato Brasileiro Série A,Ceará,Sport Recife,1,2,0,7,9,3,4,5,8,1,4,0,0,1,4,1,0,1,0,1,2,0,2,0,0,0,0
+12c3ef9f,2025-05-17,Campeonato Brasileiro Série A,Vasco da Gama,Fortaleza,1,3,0,14,10,7,3,4,7,2,1,1,1,3,2,1,0,2,0,1,0,1,1,0,0,1,1
+97287dcc,2025-05-17,Campeonato Brasileiro Série A,São Paulo,Grêmio,1,2,1,19,3,4,3,8,3,4,4,0,0,4,4,0,1,1,0,2,1,2,3,0,0,0,0
+6ddf7a96,2025-05-18,Campeonato Brasileiro Série A,Bahia,Vitória,1,2,1,8,23,2,8,1,10,3,4,1,1,4,5,1,0,1,1,0,3,3,1,1,0,0,1
+50d7aa27,2025-05-18,Campeonato Brasileiro Série A,Corinthians,Santos,1,1,0,11,6,2,1,5,3,2,5,0,1,2,6,0,0,1,0,0,2,2,3,0,0,0,0
+b0de83a7,2025-05-18,Campeonato Brasileiro Série A,Juventude,Fluminense,1,1,1,9,17,1,7,5,5,4,3,0,0,4,3,0,0,1,1,2,2,2,1,0,0,0,0
+ca6b8693,2025-05-18,Campeonato Brasileiro Série A,Flamengo,Botafogo (RJ),1,0,0,15,8,3,2,7,3,1,5,0,0,1,5,0,0,0,0,0,1,1,4,0,0,0,0
+a875927a,2025-05-18,Campeonato Brasileiro Série A,Red Bull Bragantino,Palmeiras,1,1,2,9,15,2,5,8,12,2,2,0,0,2,2,1,0,0,2,1,1,1,1,0,0,0,0
+ec4ba6e5,2025-05-18,Campeonato Brasileiro Série A,Internacional,Mirassol,1,1,1,25,8,12,2,6,2,2,4,0,0,2,4,0,1,1,0,1,2,1,2,0,0,0,0
+eeba8b18,2025-05-18,Campeonato Brasileiro Série A,Cruzeiro,Atlético Mineiro,1,0,0,21,7,4,3,15,1,1,5,0,0,1,5,0,0,0,0,1,2,0,3,0,0,0,0
+c4913676,2025-05-24,Campeonato Brasileiro Série A,São Paulo,Mirassol,1,0,2,13,5,3,1,5,4,4,1,0,0,4,1,0,0,0,1,1,1,3,0,0,0,0,0
+49284e01,2025-05-24,Campeonato Brasileiro Série A,Fluminense,Vasco da Gama,1,2,1,17,7,5,2,6,2,4,3,0,0,4,3,0,1,1,0,3,0,1,3,0,0,0,0
+6ca27e72,2025-05-24,Campeonato Brasileiro Série A,Atlético Mineiro,Corinthians,1,0,0,13,6,2,0,1,1,2,4,0,0,2,4,0,0,0,0,1,0,1,4,0,0,0,0
+40631c1c,2025-05-25,Campeonato Brasileiro Série A,Grêmio,Bahia,1,1,0,8,16,1,3,4,17,4,4,0,0,4,4,0,0,0,0,2,2,2,2,0,0,0,0
+388d9d48,2025-05-25,Campeonato Brasileiro Série A,Sport Recife,Internacional,1,1,1,14,17,4,3,6,4,2,1,0,1,2,2,1,0,0,1,2,1,0,0,0,0,0,1
+36797a98,2025-05-25,Campeonato Brasileiro Série A,Palmeiras,Flamengo,1,0,2,12,6,2,2,3,3,4,2,0,0,4,2,0,0,0,1,1,1,3,1,0,0,0,0
+909994e6,2025-05-25,Campeonato Brasileiro Série A,Vitória,Santos,1,0,1,19,8,7,2,5,5,3,1,0,0,3,1,0,1,0,0,2,1,1,0,0,0,0,0
+ea1c2817,2025-05-25,Campeonato Brasileiro Série A,Fortaleza,Cruzeiro,1,0,2,10,17,1,8,6,8,4,1,1,0,5,1,0,2,0,0,2,0,1,1,0,0,0,0
+e8bebc51,2025-05-26,Campeonato Brasileiro Série A,Red Bull Bragantino,Juventude,1,1,0,12,7,5,2,6,2,5,4,1,0,6,4,1,0,0,0,2,4,2,0,0,0,0,0
+bfd76835,2025-05-31,Campeonato Brasileiro Série A,Bahia,São Paulo,1,2,1,12,13,6,3,5,3,1,2,0,0,1,2,0,0,1,0,0,0,1,2,0,0,0,0
+c0b68491,2025-05-31,Campeonato Brasileiro Série A,Vasco da Gama,Red Bull Bragantino,1,0,2,20,4,4,3,7,3,1,2,0,0,1,2,0,2,0,0,0,1,1,1,0,0,0,0
+2f21b28e,2025-06-01,Campeonato Brasileiro Série A,Mirassol,Sport Recife,1,1,0,11,10,3,4,2,7,4,1,0,0,4,1,0,0,0,0,0,0,4,1,0,0,0,0
+04a9b3bf,2025-06-01,Campeonato Brasileiro Série A,Juventude,Grêmio,1,0,2,14,17,5,8,5,7,2,2,0,0,2,2,0,1,0,0,0,0,2,2,0,0,0,0
+b1afee45,2025-06-01,Campeonato Brasileiro Série A,Santos,Botafogo (RJ),1,0,1,17,12,4,3,5,4,4,2,1,0,5,2,0,0,0,1,2,0,1,2,0,0,0,0
+4c03598c,2025-06-01,Campeonato Brasileiro Série A,Ceará,Atlético Mineiro,1,0,1,14,8,3,4,8,8,1,4,0,1,1,5,0,0,0,1,1,1,0,2,0,0,0,0
+208ecb0d,2025-06-01,Campeonato Brasileiro Série A,Flamengo,Fortaleza,1,5,0,16,11,13,3,2,4,1,1,0,0,1,1,1,0,4,0,1,0,0,1,0,0,0,0
+7271306c,2025-06-01,Campeonato Brasileiro Série A,Corinthians,Vitória,1,0,0,12,6,3,2,8,3,2,5,0,0,2,5,0,0,0,0,0,2,2,3,0,0,0,0
+14f2a216,2025-06-01,Campeonato Brasileiro Série A,Cruzeiro,Palmeiras,1,2,1,14,18,3,5,5,13,3,3,0,0,3,3,2,0,0,1,1,1,2,2,0,0,0,0
+0611d0a6,2025-06-01,Campeonato Brasileiro Série A,Internacional,Fluminense,1,0,2,15,8,4,3,9,1,1,0,0,0,1,0,0,1,0,1,0,0,1,0,0,0,0,0
+b8bc9b5a,2025-06-04,Campeonato Brasileiro Série A,Botafogo (RJ),Ceará,1,3,2,15,9,9,3,6,0,1,2,0,0,1,2,1,0,1,2,0,1,1,1,0,0,0,0
+a415aab8,2025-06-12,Campeonato Brasileiro Série A,Red Bull Bragantino,Bahia,1,0,3,9,14,2,5,4,1,2,2,1,0,3,2,0,1,0,1,2,1,0,1,1,0,0,0
+9ac26564,2025-06-12,Campeonato Brasileiro Série A,Vitória,Cruzeiro,1,0,0,9,18,2,2,9,4,2,2,0,1,2,3,0,0,0,0,0,2,2,0,0,1,0,0
+023240cf,2025-06-12,Campeonato Brasileiro Série A,Fortaleza,Santos,1,2,3,30,8,8,3,15,0,5,2,0,0,5,2,0,2,0,0,0,1,5,2,0,0,0,0
+fea06423,2025-06-12,Campeonato Brasileiro Série A,Grêmio,Corinthians,1,1,1,16,12,6,3,4,6,2,3,0,0,2,3,1,1,0,0,1,1,1,2,0,0,0,0
+9fd4cfaa,2025-06-12,Campeonato Brasileiro Série A,Atlético Mineiro,Internacional,1,2,0,13,10,3,2,6,5,4,3,0,0,4,3,0,0,1,0,0,1,4,2,0,0,0,0
+959abd6a,2025-06-12,Campeonato Brasileiro Série A,São Paulo,Vasco da Gama,1,1,3,11,14,3,9,4,3,4,2,0,0,4,2,0,2,1,1,3,0,1,2,0,0,0,0
+87e7b039,2025-07-12,Campeonato Brasileiro Série A,Flamengo,São Paulo,1,2,0,22,6,10,0,7,1,2,2,0,0,2,2,0,0,2,0,1,2,1,0,0,0,0,0
+3c037b32,2025-07-12,Campeonato Brasileiro Série A,Internacional,Vitória,1,1,0,20,11,3,4,2,5,2,1,0,0,2,1,0,0,1,0,1,1,1,0,0,0,0,0
+1fc15212,2025-07-12,Campeonato Brasileiro Série A,Vasco da Gama,Botafogo (RJ),1,0,2,11,21,5,6,5,3,2,2,0,0,2,2,0,0,0,2,1,1,1,1,0,0,0,0
+aa919ed7,2025-07-12,Campeonato Brasileiro Série A,Bahia,Atlético Mineiro,1,2,1,18,10,5,2,4,6,2,2,0,0,2,2,0,0,2,1,1,2,1,0,0,0,0,0
+d0393188,2025-07-13,Campeonato Brasileiro Série A,Corinthians,Red Bull Bragantino,1,1,2,13,8,7,3,10,2,6,5,0,0,6,5,0,0,1,1,3,2,3,3,0,0,0,0
+bc730ee6,2025-07-13,Campeonato Brasileiro Série A,Fortaleza,Ceará,1,0,1,13,14,0,3,3,5,2,4,0,0,2,4,0,0,0,1,1,1,1,3,0,0,0,0
+6663e1b7,2025-07-13,Campeonato Brasileiro Série A,Cruzeiro,Grêmio,1,4,1,17,11,9,2,6,3,4,2,0,0,4,2,2,0,2,1,1,0,3,2,0,0,0,0
+ff737b38,2025-07-14,Campeonato Brasileiro Série A,Juventude,Sport Recife,1,2,0,5,21,3,5,1,8,3,3,0,0,3,3,1,0,1,0,1,1,2,2,0,0,0,0
+3529375b,2025-03-29,Campeonato Brasileiro Série A,Atlético Mineiro,Grêmio,0,1,2,22,12,7,5,11,1,0,4,0,0,0,4,0,2,1,0,0,2,0,2,0,0,0,0
+ee8a55d4,2025-03-29,Campeonato Brasileiro Série A,Vitória,Juventude,0,0,2,14,9,5,4,5,3,4,3,0,0,4,3,0,1,0,1,2,2,2,1,0,0,0,0
+56ef8794,2025-03-29,Campeonato Brasileiro Série A,Fluminense,Fortaleza,0,0,2,15,5,1,3,5,4,0,1,0,0,0,1,0,2,0,0,0,0,0,1,0,0,0,0
+384fc731,2025-03-29,Campeonato Brasileiro Série A,Mirassol,Cruzeiro,0,1,2,15,8,5,2,6,2,3,4,0,0,3,4,1,2,0,0,1,2,2,2,0,0,0,0
+3014cdf2,2025-03-29,Campeonato Brasileiro Série A,Sport Recife,São Paulo,0,0,0,8,15,1,3,2,6,2,0,0,0,2,0,0,0,0,0,0,0,2,0,0,0,0,0
+44e47b4d,2025-03-29,Campeonato Brasileiro Série A,Internacional,Flamengo,0,1,1,5,19,1,5,2,4,4,2,0,0,4,2,1,0,0,1,1,0,3,2,0,0,0,0
+02fc4821,2025-03-30,Campeonato Brasileiro Série A,Botafogo (RJ),Palmeiras,0,0,0,13,13,5,3,2,2,3,3,0,0,3,3,0,0,0,0,0,1,3,2,0,0,0,0
+716a80bb,2025-03-30,Campeonato Brasileiro Série A,Santos,Vasco da Gama,0,1,2,11,12,2,5,3,2,1,1,0,0,1,1,1,0,0,2,0,1,1,0,0,0,0,0
+681a52fe,2025-03-30,Campeonato Brasileiro Série A,Corinthians,Bahia,0,1,1,9,14,4,5,5,3,2,4,0,1,2,5,0,1,1,0,0,1,2,2,0,0,0,0
+a5031685,2025-03-31,Campeonato Brasileiro Série A,Ceará,Red Bull Bragantino,0,2,2,13,18,6,7,2,9,3,1,0,0,3,1,2,1,0,1,1,1,2,0,0,0,0,0
+2a0c252e,2025-04-05,Campeonato Brasileiro Série A,Vasco da Gama,Corinthians,0,0,3,10,6,3,3,4,1,2,3,0,0,2,3,0,2,0,0,1,1,1,2,0,0,0,0
+b942ca8a,2025-04-05,Campeonato Brasileiro Série A,Grêmio,Ceará,0,0,2,12,11,3,5,10,3,3,1,0,0,3,1,0,0,0,1,2,0,1,1,0,0,0,0
+9355b5dd,2025-04-05,Campeonato Brasileiro Série A,Juventude,Botafogo (RJ),0,0,2,14,16,3,6,3,3,3,2,0,0,3,2,0,1,0,1,2,1,1,1,0,0,0,0
+938f1426,2025-04-06,Campeonato Brasileiro Série A,Red Bull Bragantino,Fluminense,0,1,2,17,15,5,4,6,6,0,1,0,0,0,1,0,1,1,1,0,1,0,0,0,0,0,0
+06a6419c,2025-04-06,Campeonato Brasileiro Série A,São Paulo,Atlético Mineiro,0,0,0,6,25,4,6,4,12,3,2,1,1,4,3,0,0,0,0,1,1,2,0,0,0,1,0
+8aacc798,2025-04-06,Campeonato Brasileiro Série A,Flamengo,Vitória,0,2,1,14,5,7,3,6,2,0,0,0,0,0,0,0,0,2,1,0,0,0,0,0,0,0,0
+3f5b0373,2025-04-06,Campeonato Brasileiro Série A,Palmeiras,Sport Recife,0,2,1,5,9,2,2,3,6,4,6,0,0,4,6,0,1,0,0,3,3,1,3,0,0,0,0
+c9baef15,2025-04-06,Campeonato Brasileiro Série A,Fortaleza,Mirassol,0,1,1,7,20,3,5,1,8,3,2,0,0,3,2,1,0,0,1,2,1,1,1,0,0,0,0
+70ed189c,2025-04-06,Campeonato Brasileiro Série A,Cruzeiro,Internacional,0,0,3,6,24,1,10,2,9,1,1,1,0,2,1,0,2,0,1,1,0,0,1,1,0,0,0
+73e7fb1b,2025-04-06,Campeonato Brasileiro Série A,Bahia,Santos,0,2,2,10,22,3,6,3,9,2,5,0,0,2,5,1,0,1,2,0,1,2,4,0,0,0,0
+9fe62003,2025-04-12,Campeonato Brasileiro Série A,Ceará,Juventude,0,1,2,8,17,2,3,3,4,3,1,0,0,3,1,1,1,0,1,0,1,3,0,0,0,0,0
+7069448d,2025-04-12,Campeonato Brasileiro Série A,Botafogo (RJ),Red Bull Bragantino,0,0,1,12,10,2,3,8,3,2,3,0,0,2,3,0,1,0,0,0,0,2,3,0,0,0,0
+38f6a65e,2025-04-12,Campeonato Brasileiro Série A,Corinthians,Palmeiras,0,0,2,8,13,1,5,3,1,5,6,0,0,5,6,0,2,0,0,4,5,1,1,0,0,0,0
+e86bb1e9,2025-04-12,Campeonato Brasileiro Série A,Sport Recife,Vasco da Gama,0,1,3,18,10,2,6,10,1,1,3,0,0,1,3,0,2,0,1,1,0,0,3,0,0,0,0
+82a48f2c,2025-04-13,Campeonato Brasileiro Série A,Mirassol,Bahia,0,1,1,5,17,3,2,2,10,5,2,0,0,5,2,1,1,0,0,2,0,3,2,0,0,0,0
+471380e2,2025-04-13,Campeonato Brasileiro Série A,Flamengo,Grêmio,0,2,0,8,10,4,2,4,3,2,1,0,0,2,1,1,0,1,0,1,1,1,0,0,0,0,0
+9236c7ca,2025-04-13,Campeonato Brasileiro Série A,Cruzeiro,São Paulo,0,1,1,15,11,2,2,6,4,6,5,0,0,6,5,0,0,1,1,1,1,5,4,0,0,0,0
+0b9c5964,2025-04-13,Campeonato Brasileiro Série A,Santos,Fluminense,0,0,1,4,13,1,4,3,3,3,2,0,0,3,2,0,0,0,1,2,1,2,1,0,0,0,0
+f9811b98,2025-04-13,Campeonato Brasileiro Série A,Internacional,Fortaleza,0,0,0,9,10,1,1,5,5,2,4,0,0,2,4,0,0,0,0,0,1,2,4,0,0,0,1
+d1eeed49,2025-04-13,Campeonato Brasileiro Série A,Vitória,Atlético Mineiro,0,2,2,9,35,4,10,3,16,3,2,0,0,3,2,0,0,2,2,1,1,2,1,0,0,0,0
+adb4aff1,2025-04-15,Campeonato Brasileiro Série A,Vasco da Gama,Ceará,0,1,2,11,11,3,2,2,1,4,3,0,0,4,3,0,1,1,1,3,2,1,1,0,0,0,0
+a472f8b4,2025-04-16,Campeonato Brasileiro Série A,São Paulo,Botafogo (RJ),0,2,2,14,23,4,8,4,9,4,0,0,0,4,0,2,1,0,1,0,0,4,0,0,0,0,0
+ebd33aaf,2025-04-16,Campeonato Brasileiro Série A,Red Bull Bragantino,Sport Recife,0,1,0,16,21,7,6,3,9,2,3,0,0,2,3,1,0,0,0,1,2,1,1,0,0,0,0
+18337c20,2025-04-16,Campeonato Brasileiro Série A,Grêmio,Mirassol,0,1,4,16,10,6,5,7,2,4,2,0,0,4,2,0,1,1,2,2,0,2,2,0,0,0,0
+621f755e,2025-04-16,Campeonato Brasileiro Série A,Fluminense,Corinthians,0,2,0,7,10,3,2,4,7,2,2,0,0,2,2,0,0,1,0,1,0,1,2,0,0,0,0
+93e04eed,2025-04-16,Campeonato Brasileiro Série A,Palmeiras,Internacional,0,1,0,12,11,4,2,6,1,1,0,0,0,1,0,0,0,1,0,0,0,1,0,0,0,0,0
+1c1074ee,2025-04-16,Campeonato Brasileiro Série A,Juventude,Flamengo,0,0,6,4,17,1,7,0,6,1,1,0,0,1,1,0,3,0,3,0,0,1,1,0,0,0,0
+81ffdb31,2025-04-16,Campeonato Brasileiro Série A,Atlético Mineiro,Santos,0,0,2,16,11,4,5,6,3,3,3,0,0,3,3,0,2,0,0,1,0,2,3,0,0,0,0
+a1b04722,2025-04-16,Campeonato Brasileiro Série A,Fortaleza,Vitória,0,1,2,9,15,4,8,5,5,1,1,0,0,1,1,0,1,1,1,0,1,1,0,0,0,0,0
+e3e97af5,2025-04-17,Campeonato Brasileiro Série A,Bahia,Cruzeiro,0,0,3,7,13,1,6,5,4,2,5,0,0,2,5,0,1,0,2,1,0,1,5,0,0,0,0
+90f18b8d,2025-04-19,Campeonato Brasileiro Série A,Sport Recife,Corinthians,0,1,2,10,17,2,4,4,5,2,3,0,0,2,3,1,0,0,2,1,0,1,3,0,0,0,0
+b4070bcd,2025-04-19,Campeonato Brasileiro Série A,Flamengo,Vasco da Gama,0,0,0,17,6,7,1,11,2,1,2,0,0,1,2,0,0,0,0,0,1,1,1,0,0,0,0
+037aaafd,2025-04-19,Campeonato Brasileiro Série A,Internacional,Grêmio,0,1,1,13,8,4,2,7,3,3,5,0,0,3,5,0,0,0,0,2,3,1,3,0,0,0,0
+9ea1aaf5,2025-04-20,Campeonato Brasileiro Série A,Mirassol,Juventude,0,2,2,24,19,5,6,3,5,2,2,0,0,2,2,1,2,0,0,0,1,2,1,0,0,0,0
+b4575798,2025-04-20,Campeonato Brasileiro Série A,Botafogo (RJ),Atlético Mineiro,0,0,1,7,13,2,6,4,8,2,3,1,0,3,3,0,0,0,1,0,0,2,3,0,0,1,0
+9fd8baa3,2025-04-20,Campeonato Brasileiro Série A,Santos,São Paulo,0,1,2,14,6,2,3,5,5,3,7,0,0,3,7,0,2,0,0,1,2,2,5,0,0,0,0
+c33f957d,2025-04-20,Campeonato Brasileiro Série A,Palmeiras,Fortaleza,0,2,1,6,12,3,3,2,8,1,1,0,0,1,1,1,0,1,1,0,1,1,0,0,0,0,0
+6b8d51d0,2025-04-20,Campeonato Brasileiro Série A,Vitória,Fluminense,0,1,1,7,11,3,5,4,6,1,0,0,0,1,0,0,1,1,0,0,0,1,0,0,0,0,0
+387d2c8b,2025-04-20,Campeonato Brasileiro Série A,Cruzeiro,Red Bull Bragantino,0,0,1,12,20,3,6,9,4,3,2,0,0,3,2,0,1,0,0,2,1,1,1,0,0,0,0
+ab6726cc,2025-04-21,Campeonato Brasileiro Série A,Ceará,Bahia,0,0,1,10,12,2,3,4,3,4,2,0,0,4,2,0,0,0,0,1,0,3,2,0,0,0,0
+1d9cc7af,2025-04-26,Campeonato Brasileiro Série A,Juventude,Internacional,0,1,3,4,13,1,7,2,9,2,1,0,0,2,1,1,2,0,1,1,1,1,0,0,0,0,0
+7d5c5115,2025-04-26,Campeonato Brasileiro Série A,Atlético Mineiro,Mirassol,0,2,2,15,20,5,6,7,9,2,3,0,0,2,3,0,1,1,1,1,1,1,2,0,0,0,0
+7628e3f2,2025-04-26,Campeonato Brasileiro Série A,São Paulo,Ceará,0,1,1,14,7,4,2,2,3,5,2,0,0,5,2,1,1,0,0,1,0,4,2,0,0,0,0
+235256b9,2025-04-26,Campeonato Brasileiro Série A,Fortaleza,Sport Recife,0,0,0,11,16,1,8,6,6,4,0,1,0,5,0,0,0,0,0,0,0,3,0,0,0,0,0
+d920405a,2025-04-26,Campeonato Brasileiro Série A,Fluminense,Botafogo (RJ),0,0,2,8,15,1,7,3,6,4,4,0,0,4,4,0,1,0,1,1,2,3,2,0,0,0,0
+ead21e28,2025-04-27,Campeonato Brasileiro Série A,Corinthians,Flamengo,0,0,4,8,16,2,5,3,10,1,2,0,0,1,2,0,3,0,0,1,1,0,1,0,0,0,0
+dfbbbd4b,2025-04-27,Campeonato Brasileiro Série A,Grêmio,Vitória,0,1,1,11,14,8,3,2,6,1,4,0,0,1,4,1,0,0,1,1,1,0,3,0,0,0,0
+a65536c8,2025-04-27,Campeonato Brasileiro Série A,Vasco da Gama,Cruzeiro,0,0,1,15,11,5,4,8,4,0,0,0,0,0,0,0,0,0,1,0,0,0,0,0,0,0,0
+9f132295,2025-04-27,Campeonato Brasileiro Série A,Bahia,Palmeiras,0,1,0,11,21,5,1,4,6,2,1,0,0,2,1,0,0,1,0,0,0,2,1,0,0,0,0
+e72b8dcc,2025-04-27,Campeonato Brasileiro Série A,Red Bull Bragantino,Santos,0,2,1,16,19,6,3,10,6,5,2,0,0,5,2,0,0,2,1,3,1,2,1,0,0,0,0
+25ce23b0,2025-05-02,Campeonato Brasileiro Série A,Fortaleza,São Paulo,0,0,0,17,13,1,3,13,5,2,2,0,0,2,2,0,0,0,0,0,1,2,1,0,0,0,0
+67196671,2025-05-03,Campeonato Brasileiro Série A,Internacional,Corinthians,0,2,4,8,21,4,8,7,3,3,3,1,0,4,3,2,1,0,2,0,0,2,3,0,0,0,0
+be373978,2025-05-03,Campeonato Brasileiro Série A,Vitória,Ceará,0,0,1,12,18,3,8,3,3,3,0,0,0,3,0,0,0,0,1,1,0,2,0,0,0,0,0
+b79c2c41,2025-05-03,Campeonato Brasileiro Série A,Sport Recife,Fluminense,0,1,2,11,20,5,8,6,10,5,1,0,0,5,1,1,0,0,2,0,0,5,1,0,0,0,0
+ffe5eaa2,2025-05-03,Campeonato Brasileiro Série A,Botafogo (RJ),Bahia,0,0,1,16,9,4,2,3,3,3,3,0,0,3,3,0,1,0,0,1,2,3,1,0,0,0,0
+4159da96,2025-05-04,Campeonato Brasileiro Série A,Santos,Grêmio,0,0,1,13,8,1,3,6,3,3,4,0,0,3,4,0,0,0,1,2,1,1,4,0,0,0,0
+412cd8c9,2025-05-04,Campeonato Brasileiro Série A,Palmeiras,Vasco da Gama,0,1,0,16,13,2,4,11,7,0,2,0,0,0,2,0,0,1,0,0,0,0,2,0,0,0,0
+c8fe4906,2025-05-04,Campeonato Brasileiro Série A,Flamengo,Cruzeiro,0,1,2,6,16,4,10,5,6,2,4,0,0,2,4,1,1,0,1,0,1,2,3,0,0,0,0
+1afc9e24,2025-05-05,Campeonato Brasileiro Série A,Mirassol,Red Bull Bragantino,0,0,1,12,15,3,4,4,4,3,2,0,0,3,2,0,0,0,1,1,0,2,2,0,0,0,0
+0fc999ff,2025-05-05,Campeonato Brasileiro Série A,Atlético Mineiro,Juventude,0,1,0,26,13,6,5,5,3,2,2,0,0,2,2,0,0,0,0,1,0,1,2,0,0,0,0
+f48b8356,2025-05-10,Campeonato Brasileiro Série A,Juventude,Fortaleza,0,0,5,4,20,1,13,4,5,4,3,0,0,4,3,0,1,0,4,2,1,2,2,0,0,0,0
+6999727a,2025-05-10,Campeonato Brasileiro Série A,Red Bull Bragantino,Grêmio,0,1,1,11,16,3,3,4,6,3,1,0,0,3,1,0,0,1,1,0,0,3,1,0,0,0,0
+dfcb030f,2025-05-10,Campeonato Brasileiro Série A,Vasco da Gama,Vitória,0,1,2,16,12,5,4,3,6,3,1,0,1,3,2,1,0,0,2,1,1,2,0,0,1,0,0
+ff8cc6c7,2025-05-10,Campeonato Brasileiro Série A,Corinthians,Mirassol,0,1,2,9,13,2,5,5,4,5,2,0,0,5,2,1,0,0,2,1,2,4,0,0,0,0,0
+a49ba761,2025-05-10,Campeonato Brasileiro Série A,Bahia,Flamengo,0,0,1,6,14,2,4,2,8,1,0,0,1,1,1,0,1,0,0,0,0,1,0,0,0,0,1
+1f0dd82c,2025-05-11,Campeonato Brasileiro Série A,Cruzeiro,Sport Recife,0,4,0,17,11,6,4,4,7,0,1,0,0,0,1,2,0,1,0,0,0,0,1,0,0,0,0
+1c942a9c,2025-05-11,Campeonato Brasileiro Série A,Fluminense,Atlético Mineiro,0,2,3,5,14,2,5,0,10,2,2,0,0,2,2,0,0,2,3,1,1,1,1,0,0,0,0
+dbec0619,2025-05-11,Campeonato Brasileiro Série A,São Paulo,Palmeiras,0,0,1,6,17,2,4,1,10,2,1,0,0,2,1,0,0,0,1,1,0,1,1,0,0,0,0
+ffe50068,2025-05-11,Campeonato Brasileiro Série A,Internacional,Botafogo (RJ),0,0,4,19,12,5,5,7,2,1,0,0,0,1,0,0,2,0,2,1,0,0,0,0,0,0,0
+ad29a324,2025-05-12,Campeonato Brasileiro Série A,Ceará,Santos,0,0,0,13,14,6,1,6,9,2,1,0,0,2,1,0,0,0,0,0,1,2,0,0,0,0,0
+61a0b076,2025-05-17,Campeonato Brasileiro Série A,Sport Recife,Ceará,0,0,2,9,7,4,3,8,5,4,1,0,0,4,1,0,1,0,1,2,1,2,0,0,0,0,0
+12c3ef9f,2025-05-17,Campeonato Brasileiro Série A,Fortaleza,Vasco da Gama,0,0,3,10,14,3,7,7,4,1,2,1,1,2,3,0,1,0,2,0,1,1,1,0,0,1,1
+97287dcc,2025-05-17,Campeonato Brasileiro Série A,Grêmio,São Paulo,0,1,2,3,19,3,4,3,8,4,4,0,0,4,4,1,0,0,1,1,2,3,2,0,0,0,0
+6ddf7a96,2025-05-18,Campeonato Brasileiro Série A,Vitória,Bahia,0,1,2,23,8,8,2,10,1,4,3,1,1,5,4,0,1,1,1,3,0,1,3,0,1,1,0
+50d7aa27,2025-05-18,Campeonato Brasileiro Série A,Santos,Corinthians,0,0,1,6,11,1,2,3,5,5,2,1,0,6,2,0,0,0,1,2,0,3,2,0,0,0,0
+b0de83a7,2025-05-18,Campeonato Brasileiro Série A,Fluminense,Juventude,0,1,1,17,9,7,1,5,5,3,4,0,0,3,4,0,0,1,1,2,2,1,2,0,0,0,0
+ca6b8693,2025-05-18,Campeonato Brasileiro Série A,Botafogo (RJ),Flamengo,0,0,0,8,15,2,3,3,7,5,1,0,0,5,1,0,0,0,0,1,0,4,1,0,0,0,0
+a875927a,2025-05-18,Campeonato Brasileiro Série A,Palmeiras,Red Bull Bragantino,0,2,1,15,9,5,2,12,8,2,2,0,0,2,2,0,1,2,0,1,1,1,1,0,0,0,0
+ec4ba6e5,2025-05-18,Campeonato Brasileiro Série A,Mirassol,Internacional,0,1,1,8,25,2,12,2,6,4,2,0,0,4,2,1,0,0,1,2,1,2,1,0,0,0,0
+eeba8b18,2025-05-18,Campeonato Brasileiro Série A,Atlético Mineiro,Cruzeiro,0,0,0,7,21,3,4,1,15,5,1,0,0,5,1,0,0,0,0,2,1,3,0,0,0,0,0
+c4913676,2025-05-24,Campeonato Brasileiro Série A,Mirassol,São Paulo,0,2,0,5,13,1,3,4,5,1,4,0,0,1,4,0,0,1,0,1,1,0,3,0,0,0,0
+49284e01,2025-05-24,Campeonato Brasileiro Série A,Vasco da Gama,Fluminense,0,1,2,7,17,2,5,2,6,3,4,0,0,3,4,1,0,0,1,0,3,3,1,0,0,0,0
+6ca27e72,2025-05-24,Campeonato Brasileiro Série A,Corinthians,Atlético Mineiro,0,0,0,6,13,0,2,1,1,4,2,0,0,4,2,0,0,0,0,0,1,4,1,0,0,0,0
+40631c1c,2025-05-25,Campeonato Brasileiro Série A,Bahia,Grêmio,0,0,1,16,8,3,1,17,4,4,4,0,0,4,4,0,0,0,0,2,2,2,2,0,0,0,0
+388d9d48,2025-05-25,Campeonato Brasileiro Série A,Internacional,Sport Recife,0,1,1,17,14,3,4,4,6,1,2,1,0,2,2,0,1,1,0,1,2,0,0,0,0,1,0
+36797a98,2025-05-25,Campeonato Brasileiro Série A,Flamengo,Palmeiras,0,2,0,6,12,2,2,3,3,2,4,0,0,2,4,0,0,1,0,1,1,1,3,0,0,0,0
+909994e6,2025-05-25,Campeonato Brasileiro Série A,Santos,Vitória,0,1,0,8,19,2,7,5,5,1,3,0,0,1,3,1,0,0,0,1,2,0,1,0,0,0,0
+ea1c2817,2025-05-25,Campeonato Brasileiro Série A,Cruzeiro,Fortaleza,0,2,0,17,10,8,1,8,6,1,4,0,1,1,5,2,0,0,0,0,2,1,1,0,0,0,0
+e8bebc51,2025-05-26,Campeonato Brasileiro Série A,Juventude,Red Bull Bragantino,0,0,1,7,12,2,5,2,6,4,5,0,1,4,6,0,1,0,0,4,2,0,2,0,0,0,0
+bfd76835,2025-05-31,Campeonato Brasileiro Série A,São Paulo,Bahia,0,1,2,13,12,3,6,3,5,2,1,0,0,2,1,0,0,0,1,0,0,2,1,0,0,0,0
+c0b68491,2025-05-31,Campeonato Brasileiro Série A,Red Bull Bragantino,Vasco da Gama,0,2,0,4,20,3,4,3,7,2,1,0,0,2,1,2,0,0,0,1,0,1,1,0,0,0,0
+2f21b28e,2025-06-01,Campeonato Brasileiro Série A,Sport Recife,Mirassol,0,0,1,10,11,4,3,7,2,1,4,0,0,1,4,0,0,0,0,0,0,1,4,0,0,0,0
+04a9b3bf,2025-06-01,Campeonato Brasileiro Série A,Grêmio,Juventude,0,2,0,17,14,8,5,7,5,2,2,0,0,2,2,1,0,0,0,0,0,2,2,0,0,0,0
+b1afee45,2025-06-01,Campeonato Brasileiro Série A,Botafogo (RJ),Santos,0,1,0,12,17,3,4,4,5,2,4,0,1,2,5,0,0,1,0,0,2,2,1,0,0,0,0
+4c03598c,2025-06-01,Campeonato Brasileiro Série A,Atlético Mineiro,Ceará,0,1,0,8,14,4,3,8,8,4,1,1,0,5,1,0,0,1,0,1,1,2,0,0,0,0,0
+208ecb0d,2025-06-01,Campeonato Brasileiro Série A,Fortaleza,Flamengo,0,0,5,11,16,3,13,4,2,1,1,0,0,1,1,0,1,0,4,0,1,1,0,0,0,0,0
+7271306c,2025-06-01,Campeonato Brasileiro Série A,Vitória,Corinthians,0,0,0,6,12,2,3,3,8,5,2,0,0,5,2,0,0,0,0,2,0,3,2,0,0,0,0
+14f2a216,2025-06-01,Campeonato Brasileiro Série A,Palmeiras,Cruzeiro,0,1,2,18,14,5,3,13,5,3,3,0,0,3,3,0,2,1,0,1,1,2,2,0,0,0,0
+0611d0a6,2025-06-01,Campeonato Brasileiro Série A,Fluminense,Internacional,0,2,0,8,15,3,4,1,9,0,1,0,0,0,1,1,0,1,0,0,0,0,1,0,0,0,0
+b8bc9b5a,2025-06-04,Campeonato Brasileiro Série A,Ceará,Botafogo (RJ),0,2,3,9,15,3,9,0,6,2,1,0,0,2,1,0,1,2,1,1,0,1,1,0,0,0,0
+a415aab8,2025-06-12,Campeonato Brasileiro Série A,Bahia,Red Bull Bragantino,0,3,0,14,9,5,2,1,4,2,2,0,1,2,3,1,0,1,0,1,2,1,0,0,1,0,0
+9ac26564,2025-06-12,Campeonato Brasileiro Série A,Cruzeiro,Vitória,0,0,0,18,9,2,2,4,9,2,2,1,0,3,2,0,0,0,0,2,0,0,2,1,0,0,0
+023240cf,2025-06-12,Campeonato Brasileiro Série A,Santos,Fortaleza,0,3,2,8,30,3,8,0,15,2,5,0,0,2,5,2,0,0,0,1,0,2,5,0,0,0,0
+fea06423,2025-06-12,Campeonato Brasileiro Série A,Corinthians,Grêmio,0,1,1,12,16,3,6,6,4,3,2,0,0,3,2,1,1,0,0,1,1,2,1,0,0,0,0
+9fd4cfaa,2025-06-12,Campeonato Brasileiro Série A,Internacional,Atlético Mineiro,0,0,2,10,13,2,3,5,6,3,4,0,0,3,4,0,0,0,1,1,0,2,4,0,0,0,0
+959abd6a,2025-06-12,Campeonato Brasileiro Série A,Vasco da Gama,São Paulo,0,3,1,14,11,9,3,3,4,2,4,0,0,2,4,2,0,1,1,0,3,2,1,0,0,0,0
+87e7b039,2025-07-12,Campeonato Brasileiro Série A,São Paulo,Flamengo,0,0,2,6,22,0,10,1,7,2,2,0,0,2,2,0,0,0,2,2,1,0,1,0,0,0,0
+3c037b32,2025-07-12,Campeonato Brasileiro Série A,Vitória,Internacional,0,0,1,11,20,4,3,5,2,1,2,0,0,1,2,0,0,0,1,1,1,0,1,0,0,0,0
+1fc15212,2025-07-12,Campeonato Brasileiro Série A,Botafogo (RJ),Vasco da Gama,0,2,0,21,11,6,5,3,5,2,2,0,0,2,2,0,0,2,0,1,1,1,1,0,0,0,0
+aa919ed7,2025-07-12,Campeonato Brasileiro Série A,Atlético Mineiro,Bahia,0,1,2,10,18,2,5,6,4,2,2,0,0,2,2,0,0,1,2,2,1,0,1,0,0,0,0
+d0393188,2025-07-13,Campeonato Brasileiro Série A,Red Bull Bragantino,Corinthians,0,2,1,8,13,3,7,2,10,5,6,0,0,5,6,0,0,1,1,2,3,3,3,0,0,0,0
+bc730ee6,2025-07-13,Campeonato Brasileiro Série A,Ceará,Fortaleza,0,1,0,14,13,3,0,5,3,4,2,0,0,4,2,0,0,1,0,1,1,3,1,0,0,0,0
+6663e1b7,2025-07-13,Campeonato Brasileiro Série A,Grêmio,Cruzeiro,0,1,4,11,17,2,9,3,6,2,4,0,0,2,4,0,2,1,2,0,1,2,3,0,0,0,0
+ff737b38,2025-07-14,Campeonato Brasileiro Série A,Sport Recife,Juventude,0,0,2,21,5,5,3,8,1,3,3,0,0,3,3,0,1,0,1,1,1,2,2,0,0,0,0

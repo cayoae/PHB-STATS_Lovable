@@ -1,0 +1,228 @@
+// src/views/SoccerView.js
+
+import React, { useState, useMemo, useEffect } from 'react';
+
+// --- Reusable Chart Component (No changes needed here) ---
+const SoccerBarChart = ({ title, stats, line, teamName }) => {
+    if (!stats || stats.length === 0) {
+        return (
+            <div className="flex flex-col items-center p-4 rounded-lg bg-gray-900/50 h-full">
+                <div className="text-center bg-gray-700 text-gray-400 rounded-md px-4 py-1 mb-4 w-full">
+                    <span className="font-bold text-lg">No data for {teamName}</span>
+                </div>
+                <div className="w-full h-64 bg-gray-800 rounded-md flex items-center justify-center">
+                    <p className="text-gray-500">Select a team with recent games.</p>
+                </div>
+            </div>
+        );
+    }
+    const gamesOverLine = stats.filter(stat => stat > line).length;
+    const hitRate = (gamesOverLine / stats.length) * 100;
+    const chartMax = Math.max(...stats.map(s => s || 0), 5) * 1.2;
+    const linePositionPercent = chartMax > 0 ? (line / chartMax) * 100 : 0;
+    return (
+        <div className="flex flex-col items-center p-4 rounded-lg bg-gray-900/50">
+            <div className="text-center bg-blue-600/20 border border-blue-500 text-blue-300 rounded-md px-4 py-1 mb-4 w-full">
+                <span className="font-bold text-lg">Acima da Linha: {hitRate.toFixed(0)}%</span>
+                <span className="text-sm text-gray-400"> ({gamesOverLine}/{stats.length} Jogos)</span>
+            </div>
+            <div className="w-full h-64 bg-gray-800 rounded-md p-2 relative pb-6">
+                {line <= chartMax && (
+                    <div className="absolute w-full border-t-2 border-dashed border-blue-400" style={{ bottom: `calc(24px + ${linePositionPercent}%)`, transform: 'translateY(50%)', left: '0', right: '0', boxSizing: 'border-box' }}>
+                        <div className="absolute -top-3 right-1/2 translate-x-1/2 bg-gray-800 px-2 py-0.5 rounded-md text-xs font-semibold text-blue-300">{line.toFixed(1)}</div>
+                    </div>
+                )}
+                {stats.map((stat, index) => {
+                    const barHeightPercent = chartMax > 0 ? ((stat || 0) / chartMax) * 100 : 0;
+                    const totalStats = stats.length;
+                    const barSlotWidth = 100 / totalStats;
+                    const barLeftPosition = index * barSlotWidth;
+                    return (
+                        <React.Fragment key={index}>
+                            <div title={`Jogo ${index + 1}: ${stat}`} className={`absolute rounded-t-sm transition-all duration-300 ${stat >= line ? 'bg-green-500' : 'bg-red-500'}`} style={{ bottom: '24px', left: `${barLeftPosition}%`, width: `${barSlotWidth}%`, height: `${barHeightPercent}%`, transform: 'scaleX(0.8)' }}></div>
+                            <span className="absolute text-xs text-gray-400 text-center" style={{ bottom: '4px', left: `${barLeftPosition}%`, width: `${barSlotWidth}%` }}>{stat}</span>
+                        </React.Fragment>
+                    );
+                })}
+            </div>
+        </div>
+    );
+};
+
+// --- Main Soccer View Component ---
+export function SoccerView({ soccerData, loading, error }) {
+    // --- State Management ---
+    const [leagues, setLeagues] = useState([]);
+    const [homeTeam, setHomeTeam] = useState('');
+    const [awayTeam, setAwayTeam] = useState('');
+    const [statType, setStatType] = useState('goals');
+    const [statScope, setStatScope] = useState('total');
+    const [statPeriod, setStatPeriod] = useState('full');
+    const [line, setLine] = useState(2.5);
+    const [gameFilter, setGameFilter] = useState(5);
+    const [locationFilter, setLocationFilter] = useState('geral');
+    
+    // NEW: State for the selected league
+    const [selectedLeague, setSelectedLeague] = useState('');
+
+    // --- Data Processing ---
+    // This effect runs once to populate the league dropdown
+    useEffect(() => {
+        if (soccerData.length > 0) {
+            const uniqueLeagues = [...new Set(soccerData.map(match => match.league_name))].sort();
+            setLeagues(uniqueLeagues);
+            if (uniqueLeagues.length > 0) {
+                setSelectedLeague(uniqueLeagues[0]); // Set the first league as default
+            }
+        }
+    }, [soccerData]);
+    
+    // NEW: This useMemo hook creates a list of teams based on the selected league
+    const filteredTeams = useMemo(() => {
+        if (!selectedLeague) return [];
+        const teamsInLeague = soccerData
+            .filter(match => match.league_name === selectedLeague)
+            .map(match => match.team_name);
+        return [...new Set(teamsInLeague)].sort();
+    }, [selectedLeague, soccerData]);
+
+    // NEW: This effect updates the selected teams when the league or team list changes
+    useEffect(() => {
+        if (filteredTeams.length > 0) {
+            setHomeTeam(filteredTeams[0]);
+            // Ensure away team is different from home team if possible
+            setAwayTeam(filteredTeams.length > 1 ? filteredTeams[1] : '');
+        }
+    }, [filteredTeams]);
+
+    const sliderRange = useMemo(() => {
+        switch (statType) {
+            case 'goals': return { min: 0.5, max: 9.5, step: 0.5 };
+            case 'corners': return { min: 0.5, max: 20.5, step: 0.5 };
+            case 'shots': return { min: 0.5, max: 30.5, step: 0.5 };
+            case 'cards': return { min: 0.5, max: 10.5, step: 0.5 };
+            default: return { min: 0.5, max: 15.5, step: 0.5 };
+        }
+    }, [statType]);
+
+    useEffect(() => {
+        if (line > sliderRange.max) setLine(sliderRange.max);
+        if (line < sliderRange.min) setLine(sliderRange.min);
+        if (statType !== 'goals' && statType !== 'cards') setStatPeriod('full');
+    }, [statType, sliderRange, line]);
+
+    const chartData = useMemo(() => {
+        const getTeamStats = (teamName) => {
+            if (!teamName) return [];
+            let teamGames = soccerData.filter(match => match.team_name === teamName && match.league_name === selectedLeague);
+            if (locationFilter === 'casa') teamGames = teamGames.filter(match => match.is_home === 1);
+            else if (locationFilter === 'fora') teamGames = teamGames.filter(match => match.is_home === 0);
+            const sortedGames = teamGames.sort((a, b) => new Date(b.game_date) - new Date(a.game_date));
+            const recentGames = sortedGames.slice(0, gameFilter);
+            return recentGames.map(match => {
+                let keyFor, keyAgainst;
+                const periodSuffix = statPeriod === '1h' ? '_1h' : '_2h';
+                if (statPeriod === 'full' || (statType !== 'goals' && statType !== 'cards')) {
+                    keyFor = { goals: 'goals_scored', corners: 'corners_for', shots: 'shots_total_for', cards: 'yellow_cards_for' }[statType];
+                    keyAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots: 'shots_total_against', cards: 'yellow_cards_against' }[statType];
+                } else {
+                    keyFor = { goals: `goals${periodSuffix}_for`, cards: `yellow_cards${periodSuffix}_for` }[statType];
+                    keyAgainst = { goals: `goals${periodSuffix}_against`, cards: `yellow_cards${periodSuffix}_against` }[statType];
+                }
+                const statFor = match[keyFor] || 0;
+                const statAgainst = match[keyAgainst] || 0;
+                if (statScope === 'for') return statFor;
+                if (statScope === 'against') return statAgainst;
+                return statFor + statAgainst;
+            }).reverse();
+        };
+        return { home: getTeamStats(homeTeam), away: getTeamStats(awayTeam) };
+    }, [homeTeam, awayTeam, soccerData, gameFilter, locationFilter, statType, statScope, statPeriod, selectedLeague]);
+    
+    const FilterButton = ({ label, value, state, setState }) => (
+        <button onClick={() => setState(value)} className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-colors ${state === value ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
+            {label}
+        </button>
+    );
+
+    const showPeriodFilter = statType === 'goals' || statType === 'cards';
+
+    if (loading) return <div className="flex items-center justify-center text-xl text-white">Loading Soccer Data...</div>;
+    if (error) return <div className="flex items-center justify-center text-red-500 p-8">{error}</div>;
+
+    return (
+        <div className="container mx-auto">
+            {/* UPDATED: Header now includes the league selector */}
+            <header className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 mb-6">
+                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-4">
+                    <h3 className="text-sm font-bold uppercase text-gray-400">MANDANTE</h3>
+                    <div className="flex gap-4">
+                        <select value={selectedLeague} onChange={(e) => setSelectedLeague(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {leagues.map(league => <option key={league} value={league}>{league}</option>)}
+                        </select>
+                        <select value={homeTeam} onChange={(e) => setHomeTeam(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {filteredTeams.map(team => <option key={`home-${team}`} value={team}>{team}</option>)}
+                        </select>
+                    </div>
+                </div>
+                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-4">
+                    <h3 className="text-sm font-bold uppercase text-gray-400">VISITANTE</h3>
+                    <div className="flex gap-4">
+                        <select value={selectedLeague} onChange={(e) => setSelectedLeague(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {leagues.map(league => <option key={league} value={league}>{league}</option>)}
+                        </select>
+                        <select value={awayTeam} onChange={(e) => setAwayTeam(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                            {filteredTeams.map(team => <option key={`away-${team}`} value={team}>{team}</option>)}
+                        </select>
+                    </div>
+                </div>
+            </header>
+
+            <nav className="bg-gray-800 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
+                <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+                    <FilterButton label="Gols" value="goals" state={statType} setState={setStatType} />
+                    <FilterButton label="Cantos" value="corners" state={statType} setState={setStatType} />
+                    <FilterButton label="Chutes" value="shots" state={statType} setState={setStatType} />
+                    <FilterButton label="Cartões" value="cards" state={statType} setState={setStatType} />
+                </div>
+                <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
+                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                        <FilterButton label="Últimos 5" value={5} state={gameFilter} setState={setGameFilter} />
+                        <FilterButton label="Últimos 10" value={10} state={gameFilter} setState={setGameFilter} />
+                    </div>
+                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                        <FilterButton label="Geral" value="geral" state={locationFilter} setState={setLocationFilter} />
+                        <FilterButton label="Casa/Fora" value="casa" state={locationFilter} setState={setLocationFilter} />
+                    </div>
+                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                        <FilterButton label="Total" value="total" state={statScope} setState={setStatScope} />
+                        <FilterButton label="Marcados" value="for" state={statScope} setState={setStatScope} />
+                        <FilterButton label="Sofridos" value="against" state={statScope} setState={setStatScope} />
+                    </div>
+                    {showPeriodFilter && (
+                        <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                            <FilterButton label="Jogo Todo" value="full" state={statPeriod} setState={setStatPeriod} />
+                            <FilterButton label="1º Tempo" value="1h" state={statPeriod} setState={setStatPeriod} />
+                            <FilterButton label="2º Tempo" value="2h" state={statPeriod} setState={setStatPeriod} />
+                        </div>
+                    )}
+                </div>
+            </nav>
+
+            <main className="bg-gray-800 rounded-lg p-6">
+                <h2 className="text-2xl font-bold text-white mb-4">Análise: {statType.charAt(0).toUpperCase() + statType.slice(1)}</h2>
+                <div className="bg-gray-900/50 rounded-lg p-4 mb-6 flex flex-col md:flex-row items-center gap-4">
+                    <div className="flex items-center gap-2">
+                        <label htmlFor="line-input" className="text-sm font-medium text-gray-400 shrink-0">Definir Linha:</label>
+                        <input id="line-input" type="number" step={sliderRange.step} min={sliderRange.min} max={sliderRange.max} value={line} onChange={e => setLine(parseFloat(e.target.value) || 0)} className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    </div>
+                    <input type="range" min={sliderRange.min} max={sliderRange.max} step={sliderRange.step} value={line} onChange={e => setLine(parseFloat(e.target.value))} className="w-full md:flex-1 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <SoccerBarChart title="Mandante" stats={chartData.home} line={line} teamName={homeTeam} />
+                    <SoccerBarChart title="Visitante" stats={chartData.away} line={line} teamName={awayTeam} />
+                </div>
+            </main>
+        </div>
+    );
+};

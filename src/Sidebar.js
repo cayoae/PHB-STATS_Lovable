@@ -1,31 +1,32 @@
-import React, { useState } from 'react';
-import phbStatsLogo from './assets/PHBStats_Logo_Placeholder.jpeg'; // Ensure this path is correct for your JPEG logo
+// src/Sidebar.js
 
-// Data structure for your sidebar menu
+import React, { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import phbStatsLogo from './assets/PHBStats_Logo_Placeholder.jpeg';
+
+// The data structure remains the same as the last step.
 const sidebarMenuData = [
   {
     id: 'basquete',
     label: 'Basquete',
-    icon: '🏀', // Placeholder icon
+    icon: '🏀',
     subItems: [
       {
         id: 'wnba',
         label: 'WNBA',
-        type: 'league',
         subItems: [
-          { id: 'wnba-player-props', label: 'Player Props', type: 'link', path: '/wnba/player-props' },
-          { id: 'wnba-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/wnba/player-deep-dive' },
-          { id: 'wnba-team-analytics', label: 'Team Analytics', type: 'link', path: '/wnba/team-analytics' },
+          { id: 'wnba-player-props', label: 'Player Props', path: '/wnba' }, 
+          { id: 'wnba-player-deep-dive', label: 'Player Deep Dive', path: '#' },
+          { id: 'wnba-team-analytics', label: 'Team Analytics', path: '#' },
         ],
       },
       {
         id: 'nba',
         label: 'NBA',
-        type: 'league',
         subItems: [
-          { id: 'nba-player-props', label: 'Player Props', type: 'link', path: '/nba/player-props' },
-          { id: 'nba-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/nba/player-deep-dive' },
-          { id: 'nba-team-analytics', label: 'Team Analytics', type: 'link', path: '/nba/team-analytics' },
+          { id: 'nba-player-props', label: 'Player Props', path: '#' }, 
+          { id: 'nba-player-deep-dive', label: 'Player Deep Dive', path: '#' },
+          { id: 'nba-team-analytics', label: 'Team Analytics', path: '#' },
         ],
       },
     ],
@@ -33,195 +34,104 @@ const sidebarMenuData = [
   {
     id: 'mlb',
     label: 'MLB',
-    icon: '⚾', // Placeholder icon
+    icon: '⚾',
     subItems: [
-      { id: 'mlb-player-props', label: 'Player Props', type: 'link', path: '/mlb/player-props' },
-      { id: 'mlb-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/mlb/player-deep-dive' },
-      { id: 'mlb-team-analytics', label: 'Team Analytics', type: 'link', path: '/mlb/team-analytics' },
+      { id: 'mlb-player-props', label: 'Player Props', path: '#' },
+      { id: 'mlb-player-deep-dive', label: 'Player Deep Dive', path: '#' },
+      { id: 'mlb-team-analytics', label: 'Team Analytics', path: '#' },
     ],
   },
   {
     id: 'nfl',
     label: 'NFL',
-    icon: '🏈', // Placeholder icon
+    icon: '🏈',
     subItems: [
-      { id: 'nfl-player-props', label: 'Player Props', type: 'link', path: '/nfl/player-props' },
-      { id: 'nfl-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/nfl/player-deep-dive' },
-      { id: 'nfl-team-analytics', label: 'Team Analytics', type: 'link', path: '/nfl/team-analytics' },
+      { id: 'nfl-player-props', label: 'Player Props', path: '#' },
+      { id: 'nfl-player-deep-dive', label: 'Player Deep Dive', path: '#' },
+      { id: 'nfl-team-analytics', label: 'Team Analytics', path: '#' },
     ],
   },
   {
     id: 'futebol',
     label: 'Futebol',
-    icon: '⚽', // Placeholder icon
+    icon: '⚽',
     subItems: [
-      {
-        id: 'brasileirao-sa',
-        label: 'Brasileirão Série A',
-        type: 'league',
-        subItems: [
-          { id: 'bsa-player-props', label: 'Player Props', type: 'link', path: '/futebol/bsa/player-props' },
-          { id: 'bsa-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/bsa/player-deep-dive' },
-          { id: 'bsa-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/bsa/team-analytics' },
-        ],
-      },
-      {
-        id: 'brasileirao-sb',
-        label: 'Brasileirão Série B',
-        type: 'league',
-        subItems: [
-          { id: 'bsb-player-props', label: 'Player Props', type: 'link', path: '/futebol/bsb/player-props' },
-          { id: 'bsb-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/bsb/player-deep-dive' },
-          { id: 'bsb-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/bsb/team-analytics' },
-        ],
-      },
-      {
-        id: 'premier-league',
-        label: 'Premier League',
-        type: 'league',
-        subItems: [
-          { id: 'pl-player-props', label: 'Player Props', type: 'link', path: '/futebol/pl/player-props' },
-          { id: 'pl-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/pl/player-deep-dive' },
-          { id: 'pl-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/pl/team-analytics' },
-        ],
-      },
-      {
-        id: 'la-liga',
-        label: 'La Liga',
-        type: 'league',
-        subItems: [
-          { id: 'll-player-props', label: 'Player Props', type: 'link', path: '/futebol/ll/player-props' },
-          { id: 'll-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/ll/player-deep-dive' },
-          { id: 'll-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/ll/team-analytics' },
-        ],
-      },
-      {
-        id: 'serie-a',
-        label: 'Serie A',
-        type: 'league',
-        subItems: [
-          { id: 'sa-player-props', label: 'Player Props', type: 'link', path: '/futebol/sa/player-props' },
-          { id: 'sa-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/sa/player-deep-dive' },
-          { id: 'sa-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/sa/team-analytics' },
-        ],
-      },
-      {
-        id: 'bundesliga',
-        label: 'Bundesliga',
-        type: 'league',
-        subItems: [
-          { id: 'bl-player-props', label: 'Player Props', type: 'link', path: '/futebol/bl/player-props' },
-          { id: 'bl-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/bl/player-deep-dive' },
-          { id: 'bl-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/bl/team-analytics' },
-        ],
-      },
-      {
-        id: 'ligue-1',
-        label: 'Ligue 1',
-        type: 'league',
-        subItems: [
-          { id: 'l1-player-props', label: 'Player Props', type: 'link', path: '/futebol/l1/player-props' },
-          { id: 'l1-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/l1/player-deep-dive' },
-          { id: 'l1-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/l1/team-analytics' },
-        ],
-      },
-      {
-        id: 'eredivisie',
-        label: 'Eredivisie',
-        type: 'league',
-        subItems: [
-          { id: 'e-player-props', label: 'Player Props', type: 'link', path: '/futebol/e/player-props' },
-          { id: 'e-player-deep-dive', label: 'Player Deep Dive', type: 'link', path: '/futebol/e/player-deep-dive' },
-          { id: 'e-team-analytics', label: 'Team Analytics', type: 'link', path: '/futebol/e/team-analytics' },
-        ],
-      },
+      { id: 'futebol-team-analytics', label: 'Team Analytics', path: '/soccer/team-analytics' },
     ],
   },
 ];
 
-// Helper component for rendering nested menu items
-const MenuItem = ({ item, level = 0, openItems, setOpenItems, toggleSidebar }) => {
-  const isExpanded = openItems.has(item.id);
-  const hasSubItems = item.subItems && item.subItems.length > 0;
 
-  const handleToggle = (e) => {
-    e.preventDefault(); // Prevent default link behavior for expandable items
-    setOpenItems(prev => {
-      const newSet = new Set(prev);
-      if (newSet.has(item.id)) {
-        newSet.delete(item.id);
-      } else {
-        newSet.add(item.id);
-      }
-      return newSet;
-    });
-  };
+// UPDATED: The MenuItem component is now simpler. It receives the state and toggle function from its parent.
+const MenuItem = ({ item, level = 0, openItems, handleToggle, toggleSidebar }) => {
+    const location = useLocation();
+    const hasSubItems = item.subItems && item.subItems.length > 0;
+    
+    // An item is expanded if its ID is in the `openItems` Set.
+    const isExpanded = openItems.has(item.id);
 
-  const handleLinkClick = () => {
-    // Optionally close sidebar when a link is clicked
-    toggleSidebar();
-    // In a real app, you'd use react-router-dom's <Link> or navigate() here
-    // For now, it's just an anchor, so it will cause a full page reload if `path` is used.
-    // window.location.href = item.path; // Or handle routing logic
-  };
-
-
-  return (
-    <li className={`mb-${level === 0 ? '4' : '2'} ${level > 0 ? 'ml-4' : ''}`}>
-      {hasSubItems ? (
-        <a
-          href="#" // Prevent actual navigation
-          onClick={handleToggle}
-          className="flex items-center justify-between text-gray-300 hover:text-white text-lg py-1 px-2 rounded-md transition duration-200"
-        >
-          <span className="flex items-center gap-2">
-            {item.icon && <span className="text-xl">{item.icon}</span>}
-            {item.label}
-          </span>
-          {hasSubItems && (
-            <svg
-              className={`w-4 h-4 transition-transform duration-200 ${isExpanded ? 'rotate-90' : ''}`}
-              fill="none"
-              stroke="currentColor"
-              viewBox="0 0 24 24"
-              xmlns="http://www.w3.org/2000/svg"
+    // If it's a menu with sub-items, its job is to toggle its own state.
+    if (hasSubItems) {
+        return (
+            <li className={`mb-1 ${level > 0 ? 'ml-4' : ''}`}>
+                <a
+                    href="#"
+                    onClick={(e) => {
+                        e.preventDefault();
+                        handleToggle(item.id); // Call the parent's toggle function
+                    }}
+                    className="flex items-center justify-between p-2 rounded-md"
+                >
+                    <span className={`flex items-center gap-3 ${level === 0 ? 'text-lg text-gray-300 hover:text-white' : 'text-md text-gray-400 hover:text-white'}`}>
+                        {item.icon} {item.label}
+                    </span>
+                    <svg className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
+                </a>
+                {isExpanded && (
+                    <ul className="mt-1">
+                        {item.subItems.map(subItem => (
+                            <MenuItem key={subItem.id} item={subItem} level={level + 1} openItems={openItems} handleToggle={handleToggle} toggleSidebar={toggleSidebar} />
+                        ))}
+                    </ul>
+                )}
+            </li>
+        );
+    }
+    
+    // This is a final, clickable navigation link.
+    const isActive = location.pathname === item.path;
+    return (
+        <li className="mb-1 ml-4">
+            <Link
+                to={item.path || '#'}
+                onClick={item.path === '#' ? (e) => e.preventDefault() : toggleSidebar}
+                className={`flex items-center gap-3 p-2 rounded-md text-md transition-colors ${isActive ? 'bg-blue-600 text-white' : 'text-gray-400 hover:text-white hover:bg-gray-700'} ${item.path === '#' ? 'cursor-not-allowed opacity-60' : ''}`}
             >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path>
-            </svg>
-          )}
-        </a>
-      ) : (
-        <a
-          href={item.path || '#'} // Use actual path if available, or '#'
-          onClick={handleLinkClick}
-          className="block text-gray-300 hover:text-white text-md py-1 px-2 rounded-md transition duration-200"
-        >
-          {item.label}
-        </a>
-      )}
-
-      {hasSubItems && isExpanded && (
-        <ul className="mt-2 pl-2">
-          {item.subItems.map(subItem => (
-            <MenuItem
-              key={subItem.id}
-              item={subItem}
-              level={level + 1}
-              openItems={openItems}
-              setOpenItems={setOpenItems}
-              toggleSidebar={toggleSidebar}
-            />
-          ))}
-        </ul>
-      )}
-    </li>
-  );
+                {item.label}
+            </Link>
+        </li>
+    );
 };
 
 
+// Main Sidebar Component
 const Sidebar = ({ isOpen, toggleSidebar }) => {
-  // State to manage which top-level or sub-level menu items are open
+  // UPDATED: The state for open items is now managed here, in the parent component.
+  // It starts as an empty Set, so everything is closed by default.
   const [openItems, setOpenItems] = useState(new Set());
+
+  // UPDATED: This function handles the logic for opening and closing items.
+  const handleToggle = (itemId) => {
+    setOpenItems(prevOpenItems => {
+        const newOpenItems = new Set(prevOpenItems);
+        if (newOpenItems.has(itemId)) {
+            newOpenItems.delete(itemId);
+        } else {
+            newOpenItems.add(itemId);
+        }
+        return newOpenItems;
+    });
+  };
 
   return (
     <div
@@ -229,32 +139,27 @@ const Sidebar = ({ isOpen, toggleSidebar }) => {
         isOpen ? 'translate-x-0' : '-translate-x-full'
       } bg-gray-800 w-64 p-4 transition-transform duration-300 ease-in-out z-30 shadow-lg flex flex-col`}
     >
-      {/* Sidebar Header (Logo/Title) - Removed the 'X' button here */}
-      <div className="flex justify-start items-center mb-6"> {/* Changed justify-between to justify-start */}
+      <div className="flex justify-start items-center mb-6">
         <div className="flex items-center gap-3">
           <img src={phbStatsLogo} alt="PHBStats Logo" className="w-10 h-10 rounded-full" />
           <span className="text-white text-xl font-semibold">PHBStats</span>
         </div>
-        {/* The 'X' close button has been removed from here as the hamburger now toggles */}
       </div>
 
-      {/* Navigation Links */}
-      <nav className="flex-1 overflow-y-auto pb-4 custom-scrollbar"> {/* Added flex-1 and overflow-y-auto */}
+      <nav className="flex-1 overflow-y-auto">
         <ul>
           {sidebarMenuData.map(item => (
             <MenuItem
               key={item.id}
               item={item}
-              level={0}
               openItems={openItems}
-              setOpenItems={setOpenItems}
+              handleToggle={handleToggle}
               toggleSidebar={toggleSidebar}
             />
           ))}
         </ul>
       </nav>
 
-      {/* User Profile Section at the bottom */}
       <div className="mt-auto pt-4 border-t border-gray-700">
         <div className="flex items-center gap-3 text-white">
           <div className="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center font-bold text-lg">P</div>
