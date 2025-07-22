@@ -123,8 +123,8 @@ export function SoccerView({ soccerData, loading, error }) {
                 let keyFor, keyAgainst;
                 const periodSuffix = statPeriod === '1h' ? '_1h' : '_2h';
                 if (statPeriod === 'full' || (statType !== 'goals' && statType !== 'cards')) {
-                    keyFor = { goals: 'goals_scored', corners: 'corners_for', shots: 'shots_total_for', cards: 'yellow_cards_for' }[statType];
-                    keyAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots: 'shots_total_against', cards: 'yellow_cards_against' }[statType];
+                    keyFor = { goals: 'goals_scored', corners: 'corners_for', shots: 'shots_on_target_for', cards: 'yellow_cards_for' }[statType];
+                    keyAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots: 'shots_on_target_against', cards: 'yellow_cards_against' }[statType];
                 } else {
                     keyFor = { goals: `goals${periodSuffix}_for`, cards: `yellow_cards${periodSuffix}_for` }[statType];
                     keyAgainst = { goals: `goals${periodSuffix}_against`, cards: `yellow_cards${periodSuffix}_against` }[statType];
