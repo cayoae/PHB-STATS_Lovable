@@ -74,19 +74,16 @@ const MenuItem = ({ item, level = 0, openItems, handleToggle, toggleSidebar }) =
     if (hasSubItems) {
         return (
             <li className={`mb-1 ${level > 0 ? 'ml-4' : ''}`}>
-                <a
-                    href="#"
-                    onClick={(e) => {
-                        e.preventDefault();
-                        handleToggle(item.id); // Call the parent's toggle function
-                    }}
-                    className="flex items-center justify-between p-2 rounded-md"
+                <button
+                    type="button"
+                    onClick={() => handleToggle(item.id)}
+                    className="flex items-center justify-between w-full p-2 rounded-md text-left"
                 >
                     <span className={`flex items-center gap-3 ${level === 0 ? 'text-lg text-gray-300 hover:text-white' : 'text-md text-gray-400 hover:text-white'}`}>
                         {item.icon} {item.label}
                     </span>
                     <svg className={`w-3 h-3 text-gray-400 transition-transform ${isExpanded ? 'rotate-90' : ''}`} fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M9 5l7 7-7 7"></path></svg>
-                </a>
+                </button>
                 {isExpanded && (
                     <ul className="mt-1">
                         {item.subItems.map(subItem => (
