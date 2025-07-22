@@ -182,7 +182,7 @@ export function SoccerView({ soccerData, loading, error }) {
                 <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
                     <FilterButton label="Gols" value="goals" state={statType} setState={setStatType} />
                     <FilterButton label="Cantos" value="corners" state={statType} setState={setStatType} />
-                    <FilterButton label="Chutes" value="shots" state={statType} setState={setStatType} />
+                    <FilterButton label="Chutes ao Gol" value="shots" state={statType} setState={setStatType} />
                     <FilterButton label="Cartões" value="cards" state={statType} setState={setStatType} />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
