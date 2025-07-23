@@ -128,7 +128,14 @@ export function NbaView({ playersData, teams, loading, error }) {
   return (
     <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-            <h1 className="text-3xl font-bold text-white">WNBA Player Props</h1>
+            import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
+
+// ... (rest of the code)
+
+            <div className="flex items-center justify-center gap-3 mb-4">
+                <img src={phbStatsLogo} alt="PHBStats Logo" className="w-10 h-10 rounded-full" />
+                <h1 className="text-3xl font-bold text-white">NBA Player Props</h1>
+            </div>
             <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
             <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
                 <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
