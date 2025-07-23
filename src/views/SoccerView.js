@@ -10,7 +10,7 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
                 <div className="text-center bg-gray-700 text-gray-400 rounded-md px-4 py-1 mb-4 w-full">
                     <span className="font-bold text-lg">No data for {teamName}</span>
                 </div>
-                <div className="w-full h-64 bg-gray-800 rounded-md flex items-center justify-center">
+                <div className="w-full h-72 bg-gray-800 rounded-md flex items-center justify-center">
                     <p className="text-gray-500">Select a team with recent games.</p>
                 </div>
             </div>
@@ -26,10 +26,10 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
                 <span className="font-bold text-lg">Acima da Linha: {hitRate.toFixed(0)}%</span>
                 <span className="text-sm text-gray-400"> ({gamesOverLine}/{stats.length} Jogos)</span>
             </div>
-            <div className="w-full h-64 bg-gray-800 rounded-md p-2 relative pb-6">
+            <div className="w-full h-72 bg-gray-800 rounded-md p-2 relative pb-9">
                 {line <= chartMax && (
                     <div className="absolute w-full border-t-2 border-dashed border-blue-400" style={{ bottom: `calc(24px + ${linePositionPercent}%)`, transform: 'translateY(50%)', left: '0', right: '0', boxSizing: 'border-box' }}>
-                        <div className="absolute -top-3 right-1/2 translate-x-1/2 bg-gray-800 px-2 py-0.5 rounded-md text-xs font-semibold text-blue-300">{line.toFixed(1)}</div>
+                        <div className="absolute -top-3 right-1/2 translate-x-1/2 bg-gray-800 px-2 py-0.5 rounded-md text-base font-semibold text-blue-300">{line.toFixed(1)}</div>
                     </div>
                 )}
                 {stats.map((stat, index) => {
@@ -40,7 +40,7 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
                     return (
                         <React.Fragment key={index}>
                             <div title={`Jogo ${index + 1}: ${stat}`} className={`absolute rounded-t-sm transition-all duration-300 ${stat >= line ? 'bg-green-500' : 'bg-red-500'}`} style={{ bottom: '24px', left: `${barLeftPosition}%`, width: `${barSlotWidth}%`, height: `${barHeightPercent}%`, transform: 'scaleX(0.8)' }}></div>
-                            <span className="absolute text-xs text-gray-400 text-center" style={{ bottom: '4px', left: `${barLeftPosition}%`, width: `${barSlotWidth}%` }}>{stat}</span>
+                            <span className="absolute text-base text-gray-400 text-center" style={{ bottom: '4px', left: `${barLeftPosition}%`, width: `${barSlotWidth}%` }}>{stat}</span>
                         </React.Fragment>
                     );
                 })}
@@ -153,10 +153,10 @@ export function SoccerView({ soccerData, loading, error }) {
     return (
         <div className="container mx-auto">
             {/* UPDATED: Header now includes the league selector */}
-            <header className="grid grid-cols-1 md:grid-cols-2 gap-4 lg:gap-8 mb-6">
-                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-4">
+            <header className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-6">
+                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-6">
                     <h3 className="text-sm font-bold uppercase text-gray-400">MANDANTE</h3>
-                    <div className="flex gap-4">
+                    <div className="flex gap-6">
                         <select value={selectedLeague} onChange={(e) => setSelectedLeague(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             {leagues.map(league => <option key={league} value={league}>{league}</option>)}
                         </select>
@@ -165,9 +165,9 @@ export function SoccerView({ soccerData, loading, error }) {
                         </select>
                     </div>
                 </div>
-                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-4">
+                <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-6">
                     <h3 className="text-sm font-bold uppercase text-gray-400">VISITANTE</h3>
-                    <div className="flex gap-4">
+                    <div className="flex gap-6">
                         <select value={selectedLeague} onChange={(e) => setSelectedLeague(e.target.value)} className="w-full bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
                             {leagues.map(league => <option key={league} value={league}>{league}</option>)}
                         </select>
@@ -178,29 +178,29 @@ export function SoccerView({ soccerData, loading, error }) {
                 </div>
             </header>
 
-            <nav className="bg-gray-800 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-4 mb-6">
-                <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+            <nav className="bg-gray-800 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
+                <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                     <FilterButton label="Gols" value="goals" state={statType} setState={setStatType} />
                     <FilterButton label="Cantos" value="corners" state={statType} setState={setStatType} />
                     <FilterButton label="Chutes ao Gol" value="shots" state={statType} setState={setStatType} />
                     <FilterButton label="Cartões" value="cards" state={statType} setState={setStatType} />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
-                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                    <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Últimos 5" value={5} state={gameFilter} setState={setGameFilter} />
                         <FilterButton label="Últimos 10" value={10} state={gameFilter} setState={setGameFilter} />
                     </div>
-                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                    <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Geral" value="geral" state={locationFilter} setState={setLocationFilter} />
                         <FilterButton label="Casa/Fora" value="casa" state={locationFilter} setState={setLocationFilter} />
                     </div>
-                    <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                    <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Total" value="total" state={statScope} setState={setStatScope} />
                         <FilterButton label="Marcados" value="for" state={statScope} setState={setStatScope} />
                         <FilterButton label="Sofridos" value="against" state={statScope} setState={setStatScope} />
                     </div>
                     {showPeriodFilter && (
-                        <div className="flex items-center space-x-1 bg-gray-900 p-1 rounded-lg">
+                        <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                             <FilterButton label="Jogo Todo" value="full" state={statPeriod} setState={setStatPeriod} />
                             <FilterButton label="1º Tempo" value="1h" state={statPeriod} setState={setStatPeriod} />
                             <FilterButton label="2º Tempo" value="2h" state={statPeriod} setState={setStatPeriod} />
@@ -211,8 +211,8 @@ export function SoccerView({ soccerData, loading, error }) {
 
             <main className="bg-gray-800 rounded-lg p-6">
                 <h2 className="text-2xl font-bold text-white mb-4">Análise: {statType.charAt(0).toUpperCase() + statType.slice(1)}</h2>
-                <div className="bg-gray-900/50 rounded-lg p-4 mb-6 flex flex-col md:flex-row items-center gap-4">
-                    <div className="flex items-center gap-2">
+                <div className="bg-gray-900/50 rounded-lg p-4 mb-6 flex flex-col md:flex-row items-center gap-6">
+                    <div className="flex items-center gap-3">
                         <label htmlFor="line-input" className="text-sm font-medium text-gray-400 shrink-0">Definir Linha:</label>
                         <input id="line-input" type="number" step={sliderRange.step} min={sliderRange.min} max={sliderRange.max} value={line} onChange={e => setLine(parseFloat(e.target.value) || 0)} className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
