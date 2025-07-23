@@ -130,7 +130,7 @@ export function NbaView({ playersData, teams, loading, error }) {
     <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-y-6 mb-8">
             <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-                <img src={phbStatsLogo} alt="PHBStats Logo" className="w-24 h-24 rounded-full mb-4" />
+                <img src={phbStatsLogo} alt="PHBStats Logo" className="w-40 h-40 rounded-full mb-4" />
                 <h1 className="text-3xl font-bold text-white">WNBA Player Props</h1>
             </div>
             <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
