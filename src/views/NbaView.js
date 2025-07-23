@@ -2,7 +2,7 @@
 import React, { useState, useMemo } from 'react';
 import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
 
-/* ---------- Child components ---------- */
+/* ---------- Child components (No changes needed) ---------- */
 const StatBarChart = ({ stats, line }) => {
   if (line === null || isNaN(line)) {
     return (
@@ -12,7 +12,7 @@ const StatBarChart = ({ stats, line }) => {
     );
   }
 
-  const chartMax = Math.max(...stats, line, 5) * 1.1;          // ensure head-room
+  const chartMax = Math.max(...stats, line, 5) * 1.1;       // ensure head-room
   const linePct  = (line / chartMax) * 100;
 
   return (
@@ -116,7 +116,7 @@ export function NbaView({ playersData, teams, loading, error }) {
     WSH: { background: 'bg-[#002B5C]', text: 'text-white',  border: 'border-white/50'   },
     DAL: { background: 'bg-[#87CEEB]', text: 'text-black',  border: 'border-transparent' },
     GS:  { background: 'bg-[#FDB927]', text: 'text-black',  border: 'border-transparent' },
-    LV:  { background: 'bg-black',     text: 'text-white',  border: 'border-white/50'   },
+    LV:  { background: 'bg-black',      text: 'text-white',  border: 'border-white/50'   },
     LA:  { background: 'bg-[#702F8A]', text: 'text-white',  border: 'border-transparent' },
     MIN: { background: 'bg-[#005083]', text: 'text-white',  border: 'border-white/50'   },
     PHX: { background: 'bg-[#E56020]', text: 'text-white',  border: 'border-transparent' },
@@ -139,11 +139,22 @@ export function NbaView({ playersData, teams, loading, error }) {
         ? manualLine
         : originalLine;
 
-      const stats        = player[`last_10_${statType}`] || [];
-      const recent       = stats.slice(-gameFilter);                 // pick last n games
-      const played       = recent.filter(v => v > 0);                // ignore padding zeroes
-      const overLine     = played.filter(v => v > line).length;
-      const hitRate      = played.length ? (overLine / played.length) * 100 : -1;
+      // --- FINAL CORRECTED LOGIC FOR HIT RATE ---
+      // Handle cases where line is not available or is 0
+      if (line === null || isNaN(line) || line === 0) {
+        return { ...player, hitRate: -1 }; // Return -1 to display "N/A"
+      }
+
+      const stats      = player[`last_10_${statType}`] || [];
+      // This is the array displayed in the chart (e.g., 10 or 5 items).
+      const recentGames  = stats.slice(-gameFilter);
+      
+      // We count how many of those items are over the line.
+      const overLine   = recentGames.filter(v => v > line).length;
+
+      // We divide by the total number of items in the chart to get the visual hit rate.
+      const hitRate    = recentGames.length ? (overLine / recentGames.length) * 100 : -1;
+      // --- END OF CORRECTION ---
 
       return { ...player, hitRate };
     });
@@ -151,7 +162,7 @@ export function NbaView({ playersData, teams, loading, error }) {
     return withHit.sort((a, b) => b.hitRate - a.hitRate);
   }, [playersData, selectedTeam, searchTerm, statType, gameFilter, manualLines]);
 
-  /* ---------- handlers ---------- */
+  /* ---------- handlers (no changes needed) ---------- */
   const togglePlayer = id =>
     setExpanded(prev => {
       const next = new Set(prev);
@@ -166,11 +177,11 @@ export function NbaView({ playersData, teams, loading, error }) {
         : { ...prev, [id]: parseFloat(value) },
     );
 
-  /* ---------- guards ---------- */
+  /* ---------- guards (no changes needed) ---------- */
   if (loading) return <div className="flex items-center justify-center text-xl">Loading player data…</div>;
   if (error)   return <div className="flex items-center justify-center text-red-500 p-8">{error}</div>;
 
-  /* ---------- render ---------- */
+  /* ---------- render (no changes needed) ---------- */
   return (
     <div className="max-w-4xl mx-auto p-4 md:p-8">
       {/* header */}
