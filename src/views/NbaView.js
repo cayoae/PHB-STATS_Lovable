@@ -129,9 +129,9 @@ export function NbaView({ playersData, teams, loading, error }) {
   return (
     <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-            <div className="flex items-center justify-center gap-3 mb-4">
-                <img src={phbStatsLogo} alt="PHBStats Logo" className="w-10 h-10 rounded-full" />
-                <h1 className="text-3xl font-bold text-white">NBA Player Props</h1>
+            <div className="flex flex-col items-center text-center gap-y-6 mb-8">
+                <img src={phbStatsLogo} alt="PHBStats Logo" className="w-24 h-24 rounded-full mb-4" />
+                <h1 className="text-3xl font-bold text-white">WNBA Player Props</h1>
             </div>
             <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
             <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
