@@ -1,6 +1,8 @@
 // src/views/NbaView.js
 
 import React, { useState, useMemo } from 'react';
+import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
+import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
 
 // --- Child Components for the NBA View ---
 // Note: These were moved from App.js into this component file.
@@ -128,37 +130,34 @@ export function NbaView({ playersData, teams, loading, error }) {
   return (
     <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-            import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
-
-// ... (rest of the code)
-
-            <div className="flex items-center justify-center gap-3 mb-4">
+            <div className="flex flex-col items-center text-center gap-y-6 mb-8">
+                <div className="flex items-center justify-center gap-3 mb-4">
                 <img src={phbStatsLogo} alt="PHBStats Logo" className="w-10 h-10 rounded-full" />
                 <h1 className="text-3xl font-bold text-white">NBA Player Props</h1>
             </div>
-            <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
-            <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
-                <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
-                <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
-                    {teams.map(team => <option key={team} value={team}>{team}</option>)}
-                </select>
+                <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
+                <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
+                    <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                    <select value={selectedTeam} onChange={(e) => setSelectedTeam(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500">
+                        {teams.map(team => <option key={team} value={team}>{team}</option>)}
+                    </select>
+                </div>
             </div>
-        </div>
-        <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
-            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-                <span className="text-sm font-medium text-gray-400 pl-2">STAT:</span>
-                {STAT_TYPES.map(type => ( <button key={type.key} onClick={() => setStatType(type.key)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${statType === type.key ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>{type.label}</button>))}
+            <div className="bg-gray-800 p-4 rounded-lg mb-8 flex flex-wrap items-center justify-center md:justify-between gap-4">
+                <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+                    <span className="text-sm font-medium text-gray-400 pl-2">STAT:</span>
+                    {STAT_TYPES.map(type => ( <button key={type.key} onClick={() => setStatType(type.key)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${statType === type.key ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>{type.label}</button>))}
+                </div>
+                <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+                    <span className="text-sm font-medium text-gray-400 pl-2">HISTORY:</span>
+                    {[10, 5].map(num => ( <button key={num} onClick={() => setGameFilter(num)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${gameFilter === num ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Last {num}</button>))}
+                </div>
+                <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
+                    <span className="text-sm font-medium text-gray-400 pl-2">VIEW:</span>
+                    <button onClick={() => setViewMode('chart')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'chart' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Chart</button>
+                    <button onClick={() => setViewMode('compact')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'compact' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Compact</button>
+                </div>
             </div>
-            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-                <span className="text-sm font-medium text-gray-400 pl-2">HISTORY:</span>
-                {[10, 5].map(num => ( <button key={num} onClick={() => setGameFilter(num)} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${gameFilter === num ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Last {num}</button>))}
-            </div>
-            <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
-                <span className="text-sm font-medium text-gray-400 pl-2">VIEW:</span>
-                <button onClick={() => setViewMode('chart')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'chart' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Chart</button>
-                <button onClick={() => setViewMode('compact')} className={`px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${viewMode === 'compact' ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>Compact</button>
-            </div>
-        </div>
         <div className="space-y-3">
             <div className="grid grid-cols-3 gap-4 px-4 py-2 text-xs md:text-sm font-semibold text-gray-400 border-b border-gray-700">
                 <div className="col-span-1">PLAYER</div>
