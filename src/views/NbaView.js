@@ -71,20 +71,35 @@ export function NbaView({ playersData, teams, loading, error }) {
 
   const sortedPlayers = useMemo(() => {
     if (!playersData.length) return [];
+    
     const filteredData = playersData
       .filter(p => selectedTeam === 'All Teams' || p.TeamAbbr === selectedTeam)
       .filter(p => p.PlayerName.toLowerCase().includes(searchTerm.toLowerCase()));
+
     const playersWithHitRate = filteredData.map(player => {
       const originalLine = player[`line_${statType}`];
       const manualLine = manualLines[player.Player_ID];
       const line = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
       const statsHistory = player[`last_10_${statType}`];
-      if (line === null || !statsHistory || statsHistory.length === 0) return { ...player, hitRate: -1 };
-      const relevantGames = statsHistory.slice(-gameFilter);
-      const gamesOverLine = relevantGames.filter(stat => stat > line).length;
-      const hitRate = relevantGames.length > 0 ? (gamesOverLine / relevantGames.length) * 100 : 0;
+
+      if (line === null || !statsHistory || statsHistory.length === 0) {
+        return { ...player, hitRate: -1 };
+      }
+
+      const relevantGamesForDisplay = statsHistory.slice(-gameFilter);
+
+      // --- NEW LOGIC: Calculate hit rate based only on games the player actually played. ---
+      // We filter out the zeros that were added for padding to get the true performance history.
+      const actualPlayedGames = relevantGamesForDisplay.filter(stat => stat > 0);
+      
+      // Now, we use the 'actualPlayedGames' array for all calculations.
+      const gamesOverLine = actualPlayedGames.filter(stat => stat > line).length;
+      const hitRate = actualPlayedGames.length > 0 ? (gamesOverLine / actualPlayedGames.length) * 100 : 0;
+      // --- END NEW LOGIC ---
+
       return { ...player, hitRate };
     });
+
     return playersWithHitRate.sort((a, b) => b.hitRate - a.hitRate);
   }, [playersData, statType, gameFilter, searchTerm, selectedTeam, manualLines]);
 
@@ -113,7 +128,7 @@ export function NbaView({ playersData, teams, loading, error }) {
   return (
     <div className="max-w-4xl mx-auto">
         <div className="flex flex-col items-center text-center gap-y-6 mb-8">
-            <h1 className="text-3xl font-bold text-white">NBA Player Props</h1>
+            <h1 className="text-3xl font-bold text-white">WNBA Player Props</h1>
             <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
             <div className="w-full bg-gray-800 p-4 rounded-lg flex flex-col md:flex-row gap-4">
                 <input type="text" placeholder="Search by player name..." value={searchTerm} onChange={(e) => setSearchTerm(e.target.value)} className="w-full md:w-1/2 bg-gray-900 text-white placeholder-gray-500 border border-gray-700 rounded-lg px-4 py-2 focus:outline-none focus:ring-2 focus:ring-blue-500" />
