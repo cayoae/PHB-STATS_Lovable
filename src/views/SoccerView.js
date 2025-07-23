@@ -2,7 +2,7 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 
-// --- Reusable Chart Component (No changes needed here) ---
+// --- Reusable Chart Component (Using your version) ---
 const SoccerBarChart = ({ title, stats, line, teamName }) => {
     if (!stats || stats.length === 0) {
         return (
@@ -51,7 +51,6 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
 
 // --- Main Soccer View Component ---
 export function SoccerView({ soccerData, loading, error }) {
-    // --- State Management ---
     const [leagues, setLeagues] = useState([]);
     const [homeTeam, setHomeTeam] = useState('');
     const [awayTeam, setAwayTeam] = useState('');
@@ -60,24 +59,20 @@ export function SoccerView({ soccerData, loading, error }) {
     const [statPeriod, setStatPeriod] = useState('full');
     const [line, setLine] = useState(2.5);
     const [gameFilter, setGameFilter] = useState(5);
+    // UPDATED: Changed the value for the Casa/Fora state to be more specific.
     const [locationFilter, setLocationFilter] = useState('geral');
-    
-    // NEW: State for the selected league
     const [selectedLeague, setSelectedLeague] = useState('');
 
-    // --- Data Processing ---
-    // This effect runs once to populate the league dropdown
     useEffect(() => {
         if (soccerData.length > 0) {
             const uniqueLeagues = [...new Set(soccerData.map(match => match.league_name))].sort();
             setLeagues(uniqueLeagues);
             if (uniqueLeagues.length > 0) {
-                setSelectedLeague(uniqueLeagues[0]); // Set the first league as default
+                setSelectedLeague(uniqueLeagues[0]);
             }
         }
     }, [soccerData]);
     
-    // NEW: This useMemo hook creates a list of teams based on the selected league
     const filteredTeams = useMemo(() => {
         if (!selectedLeague) return [];
         const teamsInLeague = soccerData
@@ -86,11 +81,9 @@ export function SoccerView({ soccerData, loading, error }) {
         return [...new Set(teamsInLeague)].sort();
     }, [selectedLeague, soccerData]);
 
-    // NEW: This effect updates the selected teams when the league or team list changes
     useEffect(() => {
         if (filteredTeams.length > 0) {
             setHomeTeam(filteredTeams[0]);
-            // Ensure away team is different from home team if possible
             setAwayTeam(filteredTeams.length > 1 ? filteredTeams[1] : '');
         }
     }, [filteredTeams]);
@@ -111,18 +104,31 @@ export function SoccerView({ soccerData, loading, error }) {
         if (statType !== 'goals' && statType !== 'cards') setStatPeriod('full');
     }, [statType, sliderRange, line]);
 
+    // UPDATED: This is the core logic change.
     const chartData = useMemo(() => {
-        const getTeamStats = (teamName) => {
+        // The calculation function now accepts a 'type' ('home' or 'away')
+        const getTeamStats = (teamName, type) => {
             if (!teamName) return [];
             let teamGames = soccerData.filter(match => match.team_name === teamName && match.league_name === selectedLeague);
-            if (locationFilter === 'casa') teamGames = teamGames.filter(match => match.is_home === 1);
-            else if (locationFilter === 'fora') teamGames = teamGames.filter(match => match.is_home === 0);
+            
+            // This is the intelligent filter logic.
+            if (locationFilter === 'casa/fora') {
+                if (type === 'home') {
+                    // For the Mandante, get games where is_home is 1
+                    teamGames = teamGames.filter(match => match.is_home === 1);
+                } else { // type === 'away'
+                    // For the Visitante, get games where is_home is 0
+                    teamGames = teamGames.filter(match => match.is_home === 0);
+                }
+            }
+
             const sortedGames = teamGames.sort((a, b) => new Date(b.game_date) - new Date(a.game_date));
             const recentGames = sortedGames.slice(0, gameFilter);
             return recentGames.map(match => {
                 let keyFor, keyAgainst;
                 const periodSuffix = statPeriod === '1h' ? '_1h' : '_2h';
                 if (statPeriod === 'full' || (statType !== 'goals' && statType !== 'cards')) {
+                    // Using your version's column name for shots
                     keyFor = { goals: 'goals_scored', corners: 'corners_for', shots: 'shots_on_target_for', cards: 'yellow_cards_for' }[statType];
                     keyAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots: 'shots_on_target_against', cards: 'yellow_cards_against' }[statType];
                 } else {
@@ -136,7 +142,8 @@ export function SoccerView({ soccerData, loading, error }) {
                 return statFor + statAgainst;
             }).reverse();
         };
-        return { home: getTeamStats(homeTeam), away: getTeamStats(awayTeam) };
+        // We now pass the context ('home' or 'away') when calling the function.
+        return { home: getTeamStats(homeTeam, 'home'), away: getTeamStats(awayTeam, 'away') };
     }, [homeTeam, awayTeam, soccerData, gameFilter, locationFilter, statType, statScope, statPeriod, selectedLeague]);
     
     const FilterButton = ({ label, value, state, setState }) => (
@@ -152,7 +159,6 @@ export function SoccerView({ soccerData, loading, error }) {
 
     return (
         <div className="container mx-auto">
-            {/* UPDATED: Header now includes the league selector */}
             <header className="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8 mb-6">
                 <div className="bg-gray-800 rounded-lg p-4 flex flex-col gap-6">
                     <h3 className="text-sm font-bold uppercase text-gray-400">MANDANTE</h3>
@@ -192,7 +198,8 @@ export function SoccerView({ soccerData, loading, error }) {
                     </div>
                     <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Geral" value="geral" state={locationFilter} setState={setLocationFilter} />
-                        <FilterButton label="Casa/Fora" value="casa" state={locationFilter} setState={setLocationFilter} />
+                        {/* UPDATED: The value is now 'casa/fora' */}
+                        <FilterButton label="Casa/Fora" value="casa/fora" state={locationFilter} setState={setLocationFilter} />
                     </div>
                     <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Total" value="total" state={statScope} setState={setStatScope} />
