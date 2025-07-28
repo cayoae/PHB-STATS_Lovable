@@ -2,7 +2,8 @@
 
 import React, { useState, useMemo, useEffect } from 'react';
 
-// --- Reusable Chart Component (Using your version) ---
+// --- Reusable Chart Component ---
+// UPDATED: This component now includes Y-axis labels.
 const SoccerBarChart = ({ title, stats, line, teamName }) => {
     if (!stats || stats.length === 0) {
         return (
@@ -20,13 +21,41 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
     const hitRate = (gamesOverLine / stats.length) * 100;
     const chartMax = Math.max(...stats.map(s => s || 0), 5) * 1.2;
     const linePositionPercent = chartMax > 0 ? (line / chartMax) * 100 : 0;
+
+    // NEW: Calculate values for the Y-axis labels
+    const axisLabels = [
+        { value: Math.round(chartMax), position: 100 },
+        { value: Math.round(chartMax / 2), position: 50 },
+        { value: 0, position: 0 }
+    ];
+
     return (
         <div className="flex flex-col items-center p-4 rounded-lg bg-gray-900/50">
             <div className="text-center bg-blue-600/20 border border-blue-500 text-blue-300 rounded-md px-4 py-1 mb-4 w-full">
                 <span className="font-bold text-lg">Acima da Linha: {hitRate.toFixed(0)}%</span>
                 <span className="text-sm text-gray-400"> ({gamesOverLine}/{stats.length} Jogos)</span>
             </div>
-            <div className="w-full h-72 bg-gray-800 rounded-md p-2 relative pb-9">
+            {/* UPDATED: Added padding to make space for the axis labels */}
+            <div className="w-full h-72 bg-gray-800 rounded-md p-2 pl-8 pr-8 relative pb-9">
+                
+                {/* NEW: Y-Axis Labels */}
+                <div className="absolute left-0 top-0 bottom-9 flex flex-col justify-between">
+                    {axisLabels.map(label => (
+                        <div key={label.value} className="relative -translate-y-1/2">
+                            <span className="text-xs text-gray-500 absolute right-2 bottom-0">{label.value}</span>
+                            <div className="w-2 border-t border-gray-600"></div>
+                        </div>
+                    ))}
+                </div>
+                <div className="absolute right-0 top-0 bottom-9 flex flex-col justify-between">
+                     {axisLabels.map(label => (
+                        <div key={label.value} className="relative -translate-y-1/2">
+                            <div className="w-2 border-t border-gray-600"></div>
+                        </div>
+                    ))}
+                </div>
+
+
                 {line <= chartMax && (
                     <div className="absolute w-full border-t-2 border-dashed border-blue-400" style={{ bottom: `calc(24px + ${linePositionPercent}%)`, transform: 'translateY(50%)', left: '0', right: '0', boxSizing: 'border-box' }}>
                         <div className="absolute -top-3 right-1/2 translate-x-1/2 bg-gray-800 px-2 py-0.5 rounded-md text-base font-semibold text-blue-300">{line.toFixed(1)}</div>
@@ -49,7 +78,7 @@ const SoccerBarChart = ({ title, stats, line, teamName }) => {
     );
 };
 
-// --- Main Soccer View Component ---
+// --- Main Soccer View Component (No changes from before) ---
 export function SoccerView({ soccerData, loading, error }) {
     const [leagues, setLeagues] = useState([]);
     const [homeTeam, setHomeTeam] = useState('');
@@ -57,9 +86,8 @@ export function SoccerView({ soccerData, loading, error }) {
     const [statType, setStatType] = useState('goals');
     const [statScope, setStatScope] = useState('total');
     const [statPeriod, setStatPeriod] = useState('full');
-    const [line, setLine] = useState(2.5);
+    const [line, setLine] = useState(null);
     const [gameFilter, setGameFilter] = useState(5);
-    // UPDATED: Changed the value for the Casa/Fora state to be more specific.
     const [locationFilter, setLocationFilter] = useState('geral');
     const [selectedLeague, setSelectedLeague] = useState('');
 
@@ -67,17 +95,13 @@ export function SoccerView({ soccerData, loading, error }) {
         if (soccerData.length > 0) {
             const uniqueLeagues = [...new Set(soccerData.map(match => match.league_name))].sort();
             setLeagues(uniqueLeagues);
-            if (uniqueLeagues.length > 0) {
-                setSelectedLeague(uniqueLeagues[0]);
-            }
+            if (uniqueLeagues.length > 0) setSelectedLeague(uniqueLeagues[0]);
         }
     }, [soccerData]);
     
     const filteredTeams = useMemo(() => {
         if (!selectedLeague) return [];
-        const teamsInLeague = soccerData
-            .filter(match => match.league_name === selectedLeague)
-            .map(match => match.team_name);
+        const teamsInLeague = soccerData.filter(match => match.league_name === selectedLeague).map(match => match.team_name);
         return [...new Set(teamsInLeague)].sort();
     }, [selectedLeague, soccerData]);
 
@@ -92,45 +116,31 @@ export function SoccerView({ soccerData, loading, error }) {
         switch (statType) {
             case 'goals': return { min: 0.5, max: 9.5, step: 0.5 };
             case 'corners': return { min: 0.5, max: 20.5, step: 0.5 };
-            case 'shots': return { min: 0.5, max: 30.5, step: 0.5 };
+            case 'shots_on_target': return { min: 0.5, max: 15.5, step: 0.5 };
+            case 'shots_total': return { min: 0.5, max: 30.5, step: 0.5 };
             case 'cards': return { min: 0.5, max: 10.5, step: 0.5 };
             default: return { min: 0.5, max: 15.5, step: 0.5 };
         }
     }, [statType]);
 
-    useEffect(() => {
-        if (line > sliderRange.max) setLine(sliderRange.max);
-        if (line < sliderRange.min) setLine(sliderRange.min);
-        if (statType !== 'goals' && statType !== 'cards') setStatPeriod('full');
-    }, [statType, sliderRange, line]);
-
-    // UPDATED: This is the core logic change.
     const chartData = useMemo(() => {
-        // The calculation function now accepts a 'type' ('home' or 'away')
         const getTeamStats = (teamName, type) => {
             if (!teamName) return [];
             let teamGames = soccerData.filter(match => match.team_name === teamName && match.league_name === selectedLeague);
-            
-            // This is the intelligent filter logic.
             if (locationFilter === 'casa/fora') {
-                if (type === 'home') {
-                    // For the Mandante, get games where is_home is 1
-                    teamGames = teamGames.filter(match => match.is_home === 1);
-                } else { // type === 'away'
-                    // For the Visitante, get games where is_home is 0
-                    teamGames = teamGames.filter(match => match.is_home === 0);
-                }
+                if (type === 'home') teamGames = teamGames.filter(match => match.is_home === 1);
+                else teamGames = teamGames.filter(match => match.is_home === 0);
             }
-
             const sortedGames = teamGames.sort((a, b) => new Date(b.game_date) - new Date(a.game_date));
             const recentGames = sortedGames.slice(0, gameFilter);
             return recentGames.map(match => {
                 let keyFor, keyAgainst;
                 const periodSuffix = statPeriod === '1h' ? '_1h' : '_2h';
+                const keyMapFor = { goals: 'goals_scored', corners: 'corners_for', shots_on_target: 'shots_on_target_for', shots_total: 'shots_total_for', cards: 'yellow_cards_for' };
+                const keyMapAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots_on_target: 'shots_on_target_against', shots_total: 'shots_total_against', cards: 'yellow_cards_against' };
                 if (statPeriod === 'full' || (statType !== 'goals' && statType !== 'cards')) {
-                    // Using your version's column name for shots
-                    keyFor = { goals: 'goals_scored', corners: 'corners_for', shots: 'shots_on_target_for', cards: 'yellow_cards_for' }[statType];
-                    keyAgainst = { goals: 'goals_conceded', corners: 'corners_against', shots: 'shots_on_target_against', cards: 'yellow_cards_against' }[statType];
+                    keyFor = keyMapFor[statType];
+                    keyAgainst = keyMapAgainst[statType];
                 } else {
                     keyFor = { goals: `goals${periodSuffix}_for`, cards: `yellow_cards${periodSuffix}_for` }[statType];
                     keyAgainst = { goals: `goals${periodSuffix}_against`, cards: `yellow_cards${periodSuffix}_against` }[statType];
@@ -142,10 +152,21 @@ export function SoccerView({ soccerData, loading, error }) {
                 return statFor + statAgainst;
             }).reverse();
         };
-        // We now pass the context ('home' or 'away') when calling the function.
         return { home: getTeamStats(homeTeam, 'home'), away: getTeamStats(awayTeam, 'away') };
     }, [homeTeam, awayTeam, soccerData, gameFilter, locationFilter, statType, statScope, statPeriod, selectedLeague]);
     
+    useEffect(() => {
+        const allStats = [...chartData.home, ...chartData.away];
+        if (allStats.length > 0) {
+            const sum = allStats.reduce((a, b) => a + b, 0);
+            const avg = sum / allStats.length;
+            const defaultLine = Math.round(avg * 2) / 2;
+            setLine(defaultLine);
+        } else {
+            setLine(2.5);
+        }
+    }, [chartData]);
+
     const FilterButton = ({ label, value, state, setState }) => (
         <button onClick={() => setState(value)} className={`px-3 py-1.5 text-sm font-semibold rounded-md transition-colors ${state === value ? 'bg-blue-600 text-white' : 'text-gray-300 hover:bg-gray-700'}`}>
             {label}
@@ -188,7 +209,8 @@ export function SoccerView({ soccerData, loading, error }) {
                 <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                     <FilterButton label="Gols" value="goals" state={statType} setState={setStatType} />
                     <FilterButton label="Cantos" value="corners" state={statType} setState={setStatType} />
-                    <FilterButton label="Chutes ao Gol" value="shots" state={statType} setState={setStatType} />
+                    <FilterButton label="Finalizações" value="shots_total" state={statType} setState={setStatType} />
+                    <FilterButton label="Chutes ao Gol" value="shots_on_target" state={statType} setState={setStatType} />
                     <FilterButton label="Cartões" value="cards" state={statType} setState={setStatType} />
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
@@ -198,7 +220,6 @@ export function SoccerView({ soccerData, loading, error }) {
                     </div>
                     <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
                         <FilterButton label="Geral" value="geral" state={locationFilter} setState={setLocationFilter} />
-                        {/* UPDATED: The value is now 'casa/fora' */}
                         <FilterButton label="Casa/Fora" value="casa/fora" state={locationFilter} setState={setLocationFilter} />
                     </div>
                     <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
@@ -217,17 +238,17 @@ export function SoccerView({ soccerData, loading, error }) {
             </nav>
 
             <main className="bg-gray-800 rounded-lg p-6">
-                <h2 className="text-2xl font-bold text-white mb-4">Análise: {statType.charAt(0).toUpperCase() + statType.slice(1)}</h2>
+                <h2 className="text-2xl font-bold text-white mb-4">Análise: {statType.charAt(0).toUpperCase() + statType.slice(1).replace(/_/g, ' ')}</h2>
                 <div className="bg-gray-900/50 rounded-lg p-4 mb-6 flex flex-col md:flex-row items-center gap-6">
                     <div className="flex items-center gap-3">
                         <label htmlFor="line-input" className="text-sm font-medium text-gray-400 shrink-0">Definir Linha:</label>
-                        <input id="line-input" type="number" step={sliderRange.step} min={sliderRange.min} max={sliderRange.max} value={line} onChange={e => setLine(parseFloat(e.target.value) || 0)} className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
+                        <input id="line-input" type="number" step={sliderRange.step} min={sliderRange.min} max={sliderRange.max} value={line === null ? '' : line} onChange={e => setLine(parseFloat(e.target.value) || 0)} className="bg-gray-900 text-white w-24 border border-gray-700 rounded-md px-2 py-1 focus:outline-none focus:ring-2 focus:ring-blue-500" />
                     </div>
-                    <input type="range" min={sliderRange.min} max={sliderRange.max} step={sliderRange.step} value={line} onChange={e => setLine(parseFloat(e.target.value))} className="w-full md:flex-1 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
+                    <input type="range" min={sliderRange.min} max={sliderRange.max} step={sliderRange.step} value={line === null ? 0 : line} onChange={e => setLine(parseFloat(e.target.value))} className="w-full md:flex-1 h-2 bg-gray-700 rounded-lg appearance-none cursor-pointer" />
                 </div>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <SoccerBarChart title="Mandante" stats={chartData.home} line={line} teamName={homeTeam} />
-                    <SoccerBarChart title="Visitante" stats={chartData.away} line={line} teamName={awayTeam} />
+                    {line !== null && <SoccerBarChart title="Mandante" stats={chartData.home} line={line} teamName={homeTeam} />}
+                    {line !== null && <SoccerBarChart title="Visitante" stats={chartData.away} line={line} teamName={awayTeam} />}
                 </div>
             </main>
         </div>
