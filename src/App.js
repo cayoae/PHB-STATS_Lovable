@@ -2,7 +2,8 @@
 
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
-import Papa from 'papaparse';
+// Papa.parse is no longer needed, so we can remove it.
+// import Papa from 'papaparse'; 
 import { supabase } from './supabaseClient';
 
 // --- Component Imports ---
@@ -15,7 +16,7 @@ import { UpdatePasswordView } from './views/UpdatePasswordView';
 import { SignUpView } from './views/SignUpView';
 
 function App() {
-    // --- All hooks are now called at the top level, unconditionally ---
+    // All hooks are now called at the top level, unconditionally
     const [session, setSession] = useState(null);
     const [authLoading, setAuthLoading] = useState(true);
     const [playersData, setPlayersData] = useState([]);
@@ -29,7 +30,6 @@ function App() {
 
     // --- Authentication Listener ---
     useEffect(() => {
-        // This check is safe inside useEffect
         if (!supabase) return;
 
         supabase.auth.getSession().then(({ data: { session } }) => {
@@ -50,53 +50,67 @@ function App() {
         setIsSidebarOpen(!isSidebarOpen);
     };
 
-    // --- Data Fetching (only runs if logged in) ---
+    // --- UPDATED: Data Fetching from Supabase ---
     useEffect(() => {
+        // Don't fetch data if the user is not logged in
         if (!session) return;
 
-        Papa.parse('/nba_processed_player_data.csv', {
-            download: true,
-            header: true,
-            dynamicTyping: true,
-            complete: (results) => {
-                const teamSet = new Set();
-                const cleanedData = results.data.map(player => {
-                    if (!player.Player_ID) return null;
-                    if (player.TeamAbbr) teamSet.add(player.TeamAbbr);
-                    return {
-                        ...player,
-                        last_10_PTS: JSON.parse(player.last_10_PTS || '[]'),
-                        last_10_REB: JSON.parse(player.last_10_REB || '[]'),
-                        last_10_AST: JSON.parse(player.last_10_AST || '[]'),
-                        last_10_FG3M: JSON.parse(player.last_10_FG3M || '[]'),
-                    };
-                }).filter(Boolean);
-                setPlayersData(cleanedData);
-                setTeams(['All Teams', ...Array.from(teamSet).sort()]);
-                setNbaLoading(false);
-            },
-            error: (err) => {
-                setNbaError('Failed to load WNBA data.');
-                setNbaLoading(false);
-            }
-        });
+        const fetchData = async () => {
+            // Set loading states to true when we begin fetching
+            setNbaLoading(true);
+            setSoccerLoading(true);
 
-        Papa.parse('/brasileirao_processed_match_data.csv', {
-            download: true,
-            header: true,
-            dynamicTyping: true,
-            complete: (results) => {
-                setSoccerData(results.data);
-                setSoccerLoading(false);
-            },
-            error: (err) => {
-                setSoccerError('Failed to load Soccer data.');
+            try {
+                // Fetch both datasets concurrently for better performance
+                const [nbaResponse, soccerResponse] = await Promise.all([
+                    supabase.from('basketball_data').select('*'),
+                    supabase.from('soccer_data').select('*')
+                ]);
+
+                // --- Process Basketball Data ---
+                if (nbaResponse.error) throw nbaResponse.error;
+                if (nbaResponse.data) {
+                    const teamSet = new Set();
+                    // The data processing is the same as before, since the text columns
+                    // from Supabase still need to be parsed into JSON arrays.
+                    const cleanedData = nbaResponse.data.map(player => {
+                        if (!player.Player_ID) return null;
+                        if (player.TeamAbbr) teamSet.add(player.TeamAbbr);
+                        return {
+                            ...player,
+                            last_10_PTS: JSON.parse(player.last_10_PTS || '[]'),
+                            last_10_REB: JSON.parse(player.last_10_REB || '[]'),
+                            last_10_AST: JSON.parse(player.last_10_AST || '[]'),
+                            last_10_FG3M: JSON.parse(player.last_10_FG3M || '[]'),
+                        };
+                    }).filter(Boolean);
+                    setPlayersData(cleanedData);
+                    setTeams(['All Teams', ...Array.from(teamSet).sort()]);
+                }
+                
+                // --- Process Soccer Data ---
+                if (soccerResponse.error) throw soccerResponse.error;
+                if (soccerResponse.data) {
+                    setSoccerData(soccerResponse.data);
+                }
+
+            } catch (error) {
+                console.error("Error fetching data:", error);
+                setNbaError('Falha ao carregar dados da WNBA do banco de dados.');
+                setSoccerError('Falha ao carregar dados de Futebol do banco de dados.');
+            } finally {
+                // Set loading states to false once done
+                setNbaLoading(false);
                 setSoccerLoading(false);
             }
-        });
-    }, [session]);
+        };
 
-    // --- The check for Supabase client is now done here, before rendering ---
+        fetchData();
+
+    }, [session]); // This effect runs whenever the user session changes
+
+    // --- The rest of the component remains the same ---
+
     if (!supabase) {
         return (
             <div className="min-h-screen bg-slate-900 text-white flex flex-col items-center justify-center p-8 text-center">
