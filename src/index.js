@@ -3,11 +3,15 @@ import ReactDOM from 'react-dom/client';
 import './index.css';
 import App from './App';
 import reportWebVitals from './reportWebVitals';
+import { SubscriptionProvider } from './SubscriptionContext'; // Import the provider
 
 const root = ReactDOM.createRoot(document.getElementById('root'));
 root.render(
   <React.StrictMode>
-    <App />
+    {/* Wrap the entire App component with the SubscriptionProvider */}
+    <SubscriptionProvider>
+      <App />
+    </SubscriptionProvider>
   </React.StrictMode>
 );
 
