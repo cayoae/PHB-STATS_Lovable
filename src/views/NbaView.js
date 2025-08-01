@@ -1,6 +1,7 @@
 // src/views/NbaView.js
+
 import React, { useState, useMemo } from 'react';
-import { Link } from 'react-router-dom'; // Import Link for navigation
+import { Link } from 'react-router-dom';
 import phbStatsLogo from '../assets/PHBStats_Logo_Placeholder.jpeg';
 import { useSubscription } from '../SubscriptionContext';
 
@@ -100,11 +101,10 @@ export function NbaView({ playersData, teams, loading, error }) {
     const [gameFilter, setGameFilter] = useState(10);
     const [viewMode, setView] = useState('chart');
 
-    // --- NEW: Get subscription status ---
     const { subscription } = useSubscription();
     const isTrial = subscription.status === 'trialing';
-    const hasPaidAccess = subscription.status === 'active' && subscription.sportsAccess.includes('basketball');
-    const canAccess = isTrial || hasPaidAccess;
+    // --- FIX: Correctly check for basketball sportId from your database ---
+    const hasPaidAccess = subscription.status === 'active' && subscription.sportsAccess.includes('1d0a9601-859b-4f9d-941b-bc0f3f1839ce');
 
     /* constants */
     const STAT_TYPES = [
@@ -120,10 +120,13 @@ export function NbaView({ playersData, teams, loading, error }) {
     const sorted = useMemo(() => {
         if (!playersData.length) return [];
         const filtered = playersData.filter(p => selectedTeam === 'All Teams' || p.TeamAbbr === selectedTeam).filter(p => p.PlayerName.toLowerCase().includes(searchTerm.toLowerCase()));
+        
         const withHit = filtered.map(player => {
             const originalLine = player[`line_${statType}`];
             const manualLine = manualLines[player.Player_ID];
-            const line = typeof manualLine === 'number' && !isNaN(manualLine) ? manualLine : originalLine;
+            // --- FIX: Safely handle potentially missing line data ---
+            const line = (typeof manualLine === 'number' && !isNaN(manualLine)) ? manualLine : (originalLine ?? null);
+
             if (line === null || isNaN(line) || line === 0) {
                 return { ...player, hitRate: -1 };
             }
@@ -150,12 +153,10 @@ export function NbaView({ playersData, teams, loading, error }) {
                 <p className="text-gray-400">Find trends in player performance vs. their simulated lines.</p>
             </header>
 
-            {/* --- Subscription Banner --- */}
             {isTrial && (
                 <div className="bg-sky-800/50 border border-sky-600 text-sky-200 p-4 rounded-lg mb-8 text-center">
                     <p className="font-semibold">Você está em um período de teste gratuito.</p>
                     <p className="text-sm">Assine agora para desbloquear todas as estatísticas e funcionalidades!</p>
-                    {/* --- UPDATED: This button now links to the subscription page --- */}
                     <Link to="/subscribe" className="mt-2 inline-block bg-sky-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-sky-600 transition-colors">
                         Fazer Upgrade
                     </Link>
@@ -173,7 +174,7 @@ export function NbaView({ playersData, teams, loading, error }) {
                 <div className="flex items-center space-x-2 bg-gray-900 p-1 rounded-lg">
                     <span className="text-sm font-medium text-gray-400 pl-2">STAT:</span>
                     {STAT_TYPES.map(t => {
-                        const isAllowed = hasPaidAccess || t.isTrialAllowed;
+                        const isAllowed = hasPaidAccess || (isTrial && t.isTrialAllowed);
                         const buttonClasses = `px-3 py-1.5 text-xs md:text-sm font-semibold rounded-md transition ${
                             statType === t.key ? 'bg-blue-600 text-white' : 
                             isAllowed ? 'text-gray-300 hover:bg-gray-700' : 'text-gray-600 bg-gray-800 cursor-not-allowed'
@@ -206,10 +207,13 @@ export function NbaView({ playersData, teams, loading, error }) {
                     const isOpen = expanded.has(player.Player_ID);
                     const original = player[`line_${statType}`];
                     const manual = manualLines[player.Player_ID];
-                    const line = typeof manual === 'number' && !isNaN(manual) ? manual : original;
+                    // --- FIX: Safely handle potentially missing line data ---
+                    const line = (typeof manual === 'number' && !isNaN(manual)) ? manual : (original ?? null);
+                    
                     const stats = (player[`last_10_${statType}`] || []).slice(-gameFilter);
-                    const sliderMin = Math.max(0, Math.floor(Math.min(...stats, line) - 5));
-                    const sliderMax = Math.ceil(Math.max(...stats, line) + 5);
+                    const isLineValid = line !== null && !isNaN(line);
+                    const sliderMin = isLineValid ? Math.max(0, Math.floor(Math.min(...stats, line) - 5)) : 0;
+                    const sliderMax = isLineValid ? Math.ceil(Math.max(...stats, line) + 5) : 10;
                     const style = TEAM_STYLES[player.TeamAbbr] || DEFAULT_STYLE;
                     const [first, ...rest] = player.PlayerName.split(' ');
                     const lastName = rest.join(' ');
@@ -223,7 +227,7 @@ export function NbaView({ playersData, teams, loading, error }) {
                                         <span className={`text-xs font-semibold px-2 py-0.5 rounded-md border ${style.background} ${style.text} ${style.border}`}>{player.TeamAbbr}</span>
                                     </div>
                                 </div>
-                                <div className="text-center font-mono text-lg text-blue-400">{line !== null ? line.toFixed(1) : 'N/A'}</div>
+                                <div className="text-center font-mono text-lg text-blue-400">{isLineValid ? line.toFixed(1) : 'N/A'}</div>
                                 <div className="text-right font-semibold text-lg">
                                     {player.hitRate >= 0 ? (<span className={player.hitRate >= 50 ? 'text-green-400' : 'text-red-400'}>{player.hitRate.toFixed(0)}%</span>) : (<span className="text-gray-500">N/A</span>)}
                                 </div>

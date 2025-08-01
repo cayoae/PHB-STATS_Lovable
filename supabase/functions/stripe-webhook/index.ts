@@ -1,81 +1,69 @@
-// supabase/functions/stripe-webhook/index.ts
+// supabase/functions/stripe-webhook/index.ts - FINAL DEBUGGING VERSION
+
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.21.0'
 import Stripe from 'https://esm.sh/stripe@12.5.0'
 
-// Initialize Stripe client with your secret key
-const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, {
+const stripeSecretKey = Deno.env.get('STRIPE_SECRET_KEY')!
+const signingSecret = Deno.env.get('STRIPE_WEBHOOK_SIGNING_SECRET')!
+const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+const supabaseServiceRoleKey = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
+
+const stripe = new Stripe(stripeSecretKey, {
   apiVersion: '2022-11-15',
   httpClient: Stripe.createFetchHttpClient(),
 })
 
-// This is the signing secret for your webhook, which we will get from the Stripe dashboard later
-const signingSecret = Deno.env.get('STRIPE_WEBHOOK_SIGNING_SECRET')!
-
 serve(async (req) => {
-  const signature = req.headers.get('Stripe-Signature')
-  const body = await req.text()
-
-  let receivedEvent
   try {
-    // Use the Stripe library to construct the event and verify the signature
-    receivedEvent = await stripe.webhooks.constructEventAsync(
-      body,
-      signature!,
-      signingSecret
-    )
-  } catch (err) {
-    console.error(`Stripe webhook signature verification failed: ${err.message}`)
-    return new Response(err.message, { status: 400 })
-  }
+    const signature = req.headers.get('Stripe-Signature')!
+    const body = await req.text()
 
-  console.log(`Received Stripe event: ${receivedEvent.type}`)
+    const receivedEvent = await stripe.webhooks.constructEventAsync(body, signature, signingSecret)
+    console.log(`✅ Signature verified for event: ${receivedEvent.id} (${receivedEvent.type})`)
 
-  // Create a Supabase admin client. We use the service_role key here
-  // because we need to bypass Row Level Security to update user data.
-  const supabaseAdmin = createClient(
-    Deno.env.get('SUPABASE_URL')!,
-    Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!
-  )
+    if (receivedEvent.type === 'checkout.session.completed') {
+      const checkoutSession = receivedEvent.data.object as any
 
-  // Handle the 'checkout.session.completed' event
-  if (receivedEvent.type === 'checkout.session.completed') {
-    const session = receivedEvent.data.object
-    const { user_id, sport_ids } = session.metadata!
+      const userId = checkoutSession.metadata?.user_id
+      const sportIdsRaw = checkoutSession.metadata?.sport_ids
+      const subscriptionId = checkoutSession.subscription
 
-    // 1. Update/Create the subscription record
-    const { error: subError } = await supabaseAdmin
-      .from('subscriptions')
-      .upsert({
-        user_id: user_id,
-        status: 'active',
-        price_id: session.display_items?.[0].price?.id, // Get price_id from the session
-        // Add other relevant fields from the session object as needed
-        current_period_start: new Date(session.created * 1000).toISOString(),
-      })
+      if (!userId || !sportIdsRaw || !subscriptionId) {
+        throw new Error(`Critical data missing in checkout.session.completed event metadata or subscription ID.`)
+      }
+      
+      const subscription = await stripe.subscriptions.retrieve(subscriptionId as string);
+      const supabaseAdmin = createClient(supabaseUrl, supabaseServiceRoleKey)
+      const sportIds = sportIdsRaw.split(',')
+      
+      const subscriptionData = { id: subscription.id, user_id: userId, status: subscription.status, price_id: subscription.items.data[0].price.id, quantity: subscription.items.data[0].quantity, cancel_at_period_end: subscription.cancel_at_period_end, created: new Date(subscription.created * 1000).toISOString(), current_period_start: new Date(subscription.current_period_start * 1000).toISOString(), current_period_end: new Date(subscription.current_period_end * 1000).toISOString() };
+      await supabaseAdmin.from('subscriptions').upsert(subscriptionData)
+      console.log(`Upserted subscription ${subscription.id} into 'subscriptions' table.`);
+      
+      await supabaseAdmin.from('user_sport_access').delete().eq('user_id', userId)
+      
+      const accessRecords = sportIds.map((sportId: string) => ({ user_id: userId, sport_id: sportId, has_access: true }))
 
-    if (subError) {
-      console.error('Error updating subscription:', subError)
-      return new Response('Error updating subscription', { status: 500 })
+      // --- THE DEFINITIVE CHECK IS HERE ---
+      console.log('--- Preparing to insert into user_sport_access ---');
+      console.log('Data to be inserted:', JSON.stringify(accessRecords, null, 2));
+
+      const { error: insertError } = await supabaseAdmin.from('user_sport_access').insert(accessRecords)
+      if (insertError) {
+          console.error('--- DATABASE INSERT FAILED ---');
+          throw insertError;
+      }
+      console.log(`✅ Successfully inserted new sport access for user ${userId}.`);
+
+    } else {
+        console.log(`- Unhandled event type: ${receivedEvent.type}. Ignoring.`);
     }
 
-    // 2. Grant access to the selected sports
-    const sportsToInsert = sport_ids.split(',').map(sportId => ({
-      user_id: user_id,
-      sport_id: sportId,
-    }))
-
-    const { error: accessError } = await supabaseAdmin
-      .from('user_sport_access')
-      .insert(sportsToInsert)
-
-    if (accessError) {
-      console.error('Error granting sport access:', accessError)
-      return new Response('Error granting sport access', { status: 500 })
-    }
-
-    console.log(`Successfully granted access for user ${user_id} to sports: ${sport_ids}`)
+    return new Response(JSON.stringify({ received: true }), { status: 200 })
+  } catch (error) {
+    console.error('--- ❌ Webhook processing failed ---');
+    console.error(error); // This will now log the detailed database error
+    return new Response(error.message, { status: 400 });
   }
-
-  return new Response(JSON.stringify({ ok: true }), { status: 200 })
 })

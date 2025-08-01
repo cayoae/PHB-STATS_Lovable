@@ -1,70 +1,67 @@
+// --- DEFINITIVE VERSION ---
+
 import { serve } from 'https://deno.land/std@0.177.0/http/server.ts'
 import { createClient } from 'https://esm.sh/@supabase/supabase-js@2.21.0'
 import Stripe from 'https://esm.sh/stripe@12.5.0'
 import { corsHeaders } from '../_shared/cors.ts'
 
-// Initialize Stripe client with the secret key stored in Supabase secrets
 const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, {
   apiVersion: '2022-11-15',
   httpClient: Stripe.createFetchHttpClient(),
 })
 
-// This is the main function that will be executed when the endpoint is called
-serve(async (req: Request) => {
-  // This is needed to handle CORS preflight requests.
+serve(async (req) => {
   if (req.method === 'OPTIONS') {
     return new Response('ok', { headers: corsHeaders })
   }
 
   try {
-    // --- 1. Get User and Request Body ---
     const { priceIds, sportIds } = await req.json()
 
     if (!priceIds || priceIds.length === 0 || !sportIds || sportIds.length === 0) {
-      throw new Error("Price IDs and Sport IDs are required.");
+      throw new Error('Price IDs and Sport IDs are required.')
     }
+    
+    // --- START: Get the token from the header ---
+    const authorization = req.headers.get('Authorization')!
+    const token = authorization.replace('Bearer ', '')
+    // --- END: Get the token from the header ---
 
-    // Create a Supabase client with the user's authorization
+    // Create a simpler, stateless Supabase client
     const supabaseClient = createClient(
       Deno.env.get('SUPABASE_URL')!,
       Deno.env.get('SUPABASE_ANON_KEY')!,
-      { global: { headers: { Authorization: req.headers.get('Authorization')! } } }
+      { auth: { persistSession: false } }
     )
 
-    // Get the current user from the session
-    const { data: { user } } = await supabaseClient.auth.getUser()
+    // --- Pass the token DIRECTLY to getUser() ---
+    const { data: { user }, error: userError } = await supabaseClient.auth.getUser(token)
 
-    if (!user) {
-      throw new Error("User not found.");
-    }
+    if (userError) throw userError
+    if (!user) throw new Error('User could not be verified from the provided token.')
 
-    // --- 2. Create Stripe Checkout Session ---
-    const session = await stripe.checkout.sessions.create({
+    const stripeSession = await stripe.checkout.sessions.create({
       payment_method_types: ['card'],
-      line_items: priceIds.map((priceId: string) => ({
+      line_items: priceIds.map((priceId) => ({
         price: priceId,
         quantity: 1,
       })),
       mode: 'subscription',
-      success_url: `${Deno.env.get('SITE_URL')}/wnba`, // Redirect to a success page
-      cancel_url: `${Deno.env.get('SITE_URL')}/subscribe`, // Redirect back to the subscription page on cancellation
-      // --- 3. Add Metadata (This is the crucial part) ---
-      // We attach the user's ID and the sports they are paying for to the session.
-      // The webhook will use this information to update the database.
+      success_url: `${Deno.env.get('SITE_URL')!}/wnba`,
+      cancel_url: `${Deno.env.get('SITE_URL')!}/subscribe`,
       metadata: {
         user_id: user.id,
-        sport_ids: sportIds.join(','), // Convert array to a comma-separated string
+        sport_ids: sportIds.join(','),
       },
     })
-
-    // --- 4. Return the Checkout Session URL ---
-    return new Response(JSON.stringify({ sessionId: session.id, url: session.url }), {
+    
+    return new Response(JSON.stringify({ sessionId: stripeSession.id, url: stripeSession.url }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 200,
     })
 
   } catch (error) {
-    console.error(error);
+    console.error(error)
     return new Response(JSON.stringify({ error: error.message }), {
       headers: { ...corsHeaders, 'Content-Type': 'application/json' },
       status: 400,

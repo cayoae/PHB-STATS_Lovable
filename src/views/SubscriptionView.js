@@ -7,10 +7,10 @@ import { supabase } from '../supabaseClient';
 
 // --- CORRECTED DATA: Using the real sport_id UUIDs from your database ---
 const sportsData = [
-    { id: 'fd0a9601-859b-4f9d-941b-bc0f3f1839ce', name: 'Basquete', icon: faBasketball, key: 'basketball' },
+    { id: '1d0a9601-859b-4f9d-941b-bc0f3f1839ce', name: 'Basketball', icon: faBasketball, key: 'basketball' },
     { id: 'ae3b5f31-df39-4228-9e05-970f9f62849d', name: 'MLB', icon: faBaseball, key: 'mlb' },
-    { id: '2ff62ab9-bb50-4d7f-a723-a73ea2b8f13a', name: 'NFL', icon: faFootball, key: 'nfl' },
-    { id: '6520f2f9-0af2-4864-94f5-cf9b010679ef', name: 'Futebol', icon: faFutbol, key: 'soccer' }
+    { id: '2ff62ab9-bb50-4d71-a723-a73fea2b8f3a', name: 'NFL', icon: faFootball, key: 'nfl' },
+    { id: '6520f2f9-0af2-4864-9415-0f8b010678e1', name: 'Soccer', icon: faFutbol, key: 'soccer' }
 ];
 
 // --- TODO: Replace these placeholder IDs with your actual Stripe Price IDs ---
