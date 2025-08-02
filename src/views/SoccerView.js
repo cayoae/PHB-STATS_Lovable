@@ -1,10 +1,10 @@
 // src/views/SoccerView.js
 
 import React, { useState, useMemo, useEffect } from 'react';
-import { Link } from 'react-router-dom'; // Import Link for navigation
+import { Link } from 'react-router-dom';
 import { useSubscription } from '../SubscriptionContext';
 
-// --- Reusable Chart Component (No changes needed) ---
+// --- Reusable Chart Component (This is not changed) ---
 const SoccerBarChart = ({ title, stats, line, teamName }) => {
     if (!stats || stats.length === 0) {
         return (
@@ -55,7 +55,7 @@ export function SoccerView({ soccerData, loading, error }) {
     const [leagues, setLeagues] = useState([]);
     const [homeTeam, setHomeTeam] = useState('');
     const [awayTeam, setAwayTeam] = useState('');
-    const [statType, setStatType] = useState('cards'); // Default to 'cards' for trial
+    const [statType, setStatType] = useState('cards');
     const [statScope, setStatScope] = useState('total');
     const [statPeriod, setStatPeriod] = useState('full');
     const [line, setLine] = useState(null);
@@ -63,10 +63,10 @@ export function SoccerView({ soccerData, loading, error }) {
     const [locationFilter, setLocationFilter] = useState('geral');
     const [selectedLeague, setSelectedLeague] = useState('');
 
-    // --- NEW: Get subscription status ---
+    // --- Get correct subscription status from global context ---
     const { subscription } = useSubscription();
-    const isTrial = subscription.status === 'trialing';
-    const hasPaidAccess = subscription.status === 'active' && subscription.sportsAccess.includes('soccer');
+    const SOCCER_SPORT_ID = '6520f2f9-0af2-4864-9415-0f8b010678e1';
+    const hasPaidAccessForSoccer = subscription.sportsAccess.includes(SOCCER_SPORT_ID);
 
     useEffect(() => {
         if (soccerData.length > 0) {
@@ -172,11 +172,10 @@ export function SoccerView({ soccerData, loading, error }) {
 
     return (
         <div className="container mx-auto">
-            {isTrial && (
+            {subscription.isTrial && (
                 <div className="bg-sky-800/50 border border-sky-600 text-sky-200 p-4 rounded-lg mb-6 text-center">
                     <p className="font-semibold">Você está em um período de teste gratuito.</p>
                     <p className="text-sm">Assine agora para desbloquear todas as estatísticas e funcionalidades!</p>
-                    {/* --- UPDATED: This button now links to the subscription page --- */}
                     <Link to="/subscribe" className="mt-2 inline-block bg-sky-500 text-white font-bold py-2 px-4 rounded-lg hover:bg-sky-600 transition-colors">
                         Fazer Upgrade
                     </Link>
@@ -209,16 +208,20 @@ export function SoccerView({ soccerData, loading, error }) {
 
             <nav className="bg-gray-800 rounded-lg p-4 flex flex-col md:flex-row items-center justify-between gap-6 mb-6">
                 <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">
-                    {statButtons.map(btn => (
-                        <FilterButton 
-                            key={btn.value}
-                            label={btn.label} 
-                            value={btn.value} 
-                            state={statType} 
-                            setState={setStatType} 
-                            disabled={isTrial && !btn.trialAllowed}
-                        />
-                    ))}
+                    {statButtons.map(btn => {
+                        // --- This is the new, correct logic for disabling buttons ---
+                        const isAllowed = hasPaidAccessForSoccer || (subscription.isTrial && btn.trialAllowed);
+                        return (
+                           <FilterButton 
+                                key={btn.value}
+                                label={btn.label} 
+                                value={btn.value} 
+                                state={statType} 
+                                setState={setStatType} 
+                                disabled={!isAllowed}
+                            />
+                        )
+                    })}
                 </div>
                 <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-3">
                     <div className="flex items-center space-x-3 bg-gray-900 p-1 rounded-lg">

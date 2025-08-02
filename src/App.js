@@ -1,4 +1,4 @@
-// src/App.js - FINAL CORRECTED VERSION
+// src/App.js
 
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -28,7 +28,10 @@ function App() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const { setSubscription } = useSubscription();
 
+    // --- Authentication Listener ---
     useEffect(() => {
+        if (!supabase) return;
+
         supabase.auth.getSession().then(({ data: { session } }) => {
             setSession(session);
             setAuthLoading(false);
@@ -43,63 +46,54 @@ function App() {
         return () => subscription.unsubscribe();
     }, []);
 
+    // --- Subscription and Data Fetching Logic ---
     useEffect(() => {
         const fetchAllData = async () => {
             if (!session) return;
 
-            // --- 1. Fetch Subscription Data ---
-            setSubscription({ loading: true, status: null, sportsAccess: [] });
+            // --- 1. Fetch Subscription & Profile Data ---
+            setSubscription({ loading: true, status: null, sportsAccess: [], isTrial: false });
             try {
-                const { data: subData, error: subError } = await supabase
-                    .from('subscriptions')
-                    .select('status, current_period_end')
-                    .eq('user_id', session.user.id)
-                    .single();
+                const [profileRes, subRes, accessRes] = await Promise.all([
+                    supabase.from('profiles').select('trial_ends_at').eq('user_id', session.user.id).single(),
+                    supabase.from('subscriptions').select('status').eq('user_id', session.user.id).single(),
+                    supabase.from('user_sport_access').select('sport_id').eq('user_id', session.user.id)
+                ]);
 
-                if (subError && subError.code !== 'PGRST116') throw subError;
+                if (profileRes.error) throw profileRes.error;
+                if (subRes.error && subRes.error.code !== 'PGRST116') throw subRes.error;
+                if (accessRes.error) throw accessRes.error;
 
-                if (subData) {
-                    const { data: accessData, error: accessError } = await supabase
-                        .from('user_sport_access')
-                        .select('sport_id')
-                        .eq('user_id', session.user.id);
-                    
-                    if (accessError) throw accessError;
+                const trialEndsAt = profileRes.data?.trial_ends_at ? new Date(profileRes.data.trial_ends_at) : null;
+                const isTrial = trialEndsAt && trialEndsAt > new Date();
 
-                    setSubscription({
-                        status: subData.status,
-                        sportsAccess: accessData.map(item => item.sport_id),
-                        loading: false,
-                    });
-                } else {
-                    setSubscription({ status: 'trialing', sportsAccess: [], loading: false });
-                }
+                setSubscription({
+                    status: subRes.data?.status || (isTrial ? 'trialing' : null),
+                    sportsAccess: accessRes.data?.map(item => item.sport_id) || [],
+                    isTrial: isTrial,
+                    loading: false,
+                });
+
             } catch (error) {
-                console.error("Error fetching subscription:", error);
-                setSubscription({ loading: false, status: 'error', sportsAccess: [] });
+                console.error("Error fetching subscription/profile:", error);
+                setSubscription({ loading: false, status: 'error', sportsAccess: [], isTrial: false });
             }
 
             // --- 2. Fetch Sports Statistics Data ---
             setNbaLoading(true);
             setSoccerLoading(true);
             try {
-                // FIX: Use the 'session' object from the component's state directly.
-                const headers = { Authorization: `Bearer ${session.access_token}` };
+                const { data: { session: currentSession } } = await supabase.auth.getSession();
+                if (!currentSession) throw new Error("User session not found, please log in again.");
+                const headers = { Authorization: `Bearer ${currentSession.access_token}` };
 
                 const [nbaResponse, soccerResponse] = await Promise.all([
-                    supabase.functions.invoke('get-sport-data', {
-                        headers,
-                        body: { table_name: 'basketball_data' },
-                    }),
-                    supabase.functions.invoke('get-sport-data', {
-                        headers,
-                        body: { table_name: 'soccer_data' },
-                    })
+                    supabase.functions.invoke('get-sport-data', { headers, body: { table_name: 'basketball_data' } }),
+                    supabase.functions.invoke('get-sport-data', { headers, body: { table_name: 'soccer_data' } })
                 ]);
                 
-                if (nbaResponse.error) {
-                    setNbaError('Falha ao carregar dados da WNBA.');
-                } else if (nbaResponse.data) {
+                if (nbaResponse.error) { setNbaError('Falha ao carregar dados da WNBA.'); } 
+                else if (nbaResponse.data) {
                     const teamSet = new Set();
                     const cleanedData = nbaResponse.data.map(player => {
                         if (!player.Player_ID) return null;
@@ -111,12 +105,8 @@ function App() {
                     setNbaError(null);
                 }
 
-                if (soccerResponse.error) {
-                    setSoccerData([]);
-                    setSoccerError(null); 
-                } else if (soccerResponse.data) {
-                    setSoccerData(soccerResponse.data);
-                }
+                if (soccerResponse.error) { setSoccerData([]); setSoccerError(null); } 
+                else if (soccerResponse.data) { setSoccerData(soccerResponse.data); }
 
             } catch (error) {
                 console.error("A critical error occurred while fetching data:", error);
