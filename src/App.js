@@ -1,4 +1,4 @@
-// src/App.js
+// src/App.js - FINAL CORRECTED VERSION
 
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Navigate } from 'react-router-dom';
@@ -28,10 +28,7 @@ function App() {
     const [isSidebarOpen, setIsSidebarOpen] = useState(false);
     const { setSubscription } = useSubscription();
 
-    // --- Authentication Listener ---
     useEffect(() => {
-        if (!supabase) return;
-
         supabase.auth.getSession().then(({ data: { session } }) => {
             setSession(session);
             setAuthLoading(false);
@@ -46,7 +43,6 @@ function App() {
         return () => subscription.unsubscribe();
     }, []);
 
-    // --- Subscription and Data Fetching Logic ---
     useEffect(() => {
         const fetchAllData = async () => {
             if (!session) return;
@@ -83,56 +79,46 @@ function App() {
                 setSubscription({ loading: false, status: 'error', sportsAccess: [] });
             }
 
-            // In src/App.js, replace the entire block for step 2 inside the useEffect hook
-
             // --- 2. Fetch Sports Statistics Data ---
             setNbaLoading(true);
             setSoccerLoading(true);
             try {
+                // FIX: Use the 'session' object from the component's state directly.
+                const headers = { Authorization: `Bearer ${session.access_token}` };
+
                 const [nbaResponse, soccerResponse] = await Promise.all([
                     supabase.functions.invoke('get-sport-data', {
+                        headers,
                         body: { table_name: 'basketball_data' },
                     }),
                     supabase.functions.invoke('get-sport-data', {
+                        headers,
                         body: { table_name: 'soccer_data' },
                     })
                 ]);
-
-                // Handle the Basketball (WNBA) response individually
+                
                 if (nbaResponse.error) {
-                    console.error("Error fetching WNBA data:", nbaResponse.error.message);
                     setNbaError('Falha ao carregar dados da WNBA.');
                 } else if (nbaResponse.data) {
                     const teamSet = new Set();
                     const cleanedData = nbaResponse.data.map(player => {
                         if (!player.Player_ID) return null;
                         if (player.TeamAbbr) teamSet.add(player.TeamAbbr);
-                        return {
-                            ...player,
-                            last_10_PTS: JSON.parse(player.last_10_PTS || '[]'),
-                            last_10_REB: JSON.parse(player.last_10_REB || '[]'),
-                            last_10_AST: JSON.parse(player.last_10_AST || '[]'),
-                            last_10_FG3M: JSON.parse(player.last_10_FG3M || '[]'),
-                        };
+                        return { ...player, last_10_PTS: JSON.parse(player.last_10_PTS || '[]'), last_10_REB: JSON.parse(player.last_10_REB || '[]'), last_10_AST: JSON.parse(player.last_10_AST || '[]'), last_10_FG3M: JSON.parse(player.last_10_FG3M || '[]') };
                     }).filter(Boolean);
                     setPlayersData(cleanedData);
                     setTeams(['All Teams', ...Array.from(teamSet).sort()]);
-                    setNbaError(null); // Clear any previous errors
+                    setNbaError(null);
                 }
 
-                // Handle the Soccer response individually
                 if (soccerResponse.error) {
-                    // An "Access Denied" (403) error is EXPECTED for sports the user hasn't paid for.
-                    // We will treat it as "no data" instead of a critical failure.
-                    console.log("Access correctly denied for soccer data.");
-                    setSoccerData([]); // Set data to empty
-                    setSoccerError(null); // Clear any previous errors
+                    setSoccerData([]);
+                    setSoccerError(null); 
                 } else if (soccerResponse.data) {
                     setSoccerData(soccerResponse.data);
                 }
 
             } catch (error) {
-                // This will now only catch truly unexpected errors, like network failures.
                 console.error("A critical error occurred while fetching data:", error);
                 setNbaError('Ocorreu um erro de rede.');
                 setSoccerError('Ocorreu um erro de rede.');
