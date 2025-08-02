@@ -56,11 +56,11 @@ function App() {
             try {
                 const [profileRes, subRes, accessRes] = await Promise.all([
                     supabase.from('profiles').select('trial_ends_at').eq('user_id', session.user.id).single(),
-                    supabase.from('subscriptions').select('status').eq('user_id', session.user.id).single(),
+                    supabase.from('subscriptions').select('status, current_period_end').eq('user_id', session.user.id).single(),
                     supabase.from('user_sport_access').select('sport_id').eq('user_id', session.user.id)
                 ]);
 
-                if (profileRes.error) throw profileRes.error;
+                if (profileRes.error && profileRes.error.code !== 'PGRST116') throw profileRes.error;
                 if (subRes.error && subRes.error.code !== 'PGRST116') throw subRes.error;
                 if (accessRes.error) throw accessRes.error;
 
@@ -71,6 +71,7 @@ function App() {
                     status: subRes.data?.status || (isTrial ? 'trialing' : null),
                     sportsAccess: accessRes.data?.map(item => item.sport_id) || [],
                     isTrial: isTrial,
+                    current_period_end: subRes.data?.current_period_end,
                     loading: false,
                 });
 
@@ -83,9 +84,9 @@ function App() {
             setNbaLoading(true);
             setSoccerLoading(true);
             try {
-                const { data: { session: currentSession } } = await supabase.auth.getSession();
-                if (!currentSession) throw new Error("User session not found, please log in again.");
-                const headers = { Authorization: `Bearer ${currentSession.access_token}` };
+                // FIX: Use the session object from state to ensure the token is always fresh.
+                // No need for an extra getSession() call here.
+                const headers = { Authorization: `Bearer ${session.access_token}` };
 
                 const [nbaResponse, soccerResponse] = await Promise.all([
                     supabase.functions.invoke('get-sport-data', { headers, body: { table_name: 'basketball_data' } }),
@@ -105,8 +106,14 @@ function App() {
                     setNbaError(null);
                 }
 
-                if (soccerResponse.error) { setSoccerData([]); setSoccerError(null); } 
-                else if (soccerResponse.data) { setSoccerData(soccerResponse.data); }
+                if (soccerResponse.error) { 
+                    console.log("Access correctly denied or error for soccer data.");
+                    setSoccerData([]); 
+                    setSoccerError(null); 
+                } 
+                else if (soccerResponse.data) { 
+                    setSoccerData(soccerResponse.data); 
+                }
 
             } catch (error) {
                 console.error("A critical error occurred while fetching data:", error);

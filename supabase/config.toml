@@ -21,5 +21,8 @@ entrypoint = "./functions/stripe-webhook/index.ts"
 # For example, if you want to serve static HTML pages in your function:
 # static_files = [ "./functions/stripe-webhook/*.html" ]
 
-[functions.get-sport-data]
+[functions.get-sport-data]  
+  verify_jwt = true
+  
+[functions.create-portal-link] 
   verify_jwt = true
