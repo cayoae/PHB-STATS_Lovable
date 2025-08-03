@@ -1,43 +1,31 @@
 // src/views/SubscriptionView.js
+
 import React, { useState, useMemo } from 'react';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faBasketball, faBaseball, faFootball, faFutbol } from '@fortawesome/free-solid-svg-icons';
 import { loadStripe } from '@stripe/stripe-js';
 import { supabase } from '../supabaseClient';
+import { useSubscription } from '../SubscriptionContext';
 
-// --- CORRECTED DATA: Using the real sport_id UUIDs from your database ---
 const sportsData = [
-    { id: '1d0a9601-859b-4f9d-941b-bc0f3f1839ce', name: 'Basketball', icon: faBasketball, key: 'basketball' },
-    { id: 'ae3b5f31-df39-4228-9e05-970f9f62849d', name: 'MLB', icon: faBaseball, key: 'mlb' },
-    { id: '2ff62ab9-bb50-4d71-a723-a73fea2b8f3a', name: 'NFL', icon: faFootball, key: 'nfl' },
-    { id: '6520f2f9-0af2-4864-9415-0f8b010678e1', name: 'Soccer', icon: faFutbol, key: 'soccer' }
+    { 
+        id: '1d0a9601-859b-4f9d-941b-bc0f3f1839ce', name: 'Basketball', icon: faBasketball,
+        prices: { monthly: 'price_1RrpQcRxsfrFUxOBuISwo3iD', quarterly: 'price_1RrpS4RxsfrFUxOBytt0p9sm', annual: 'price_1RrpSMRxsfrFUxOBn3ugrtgW' }
+    },
+    { 
+        id: '6520f2f9-0af2-4864-9415-0f8b010678e1', name: 'Soccer', icon: faFutbol,
+        prices: { monthly: 'price_1RrpTERxsfrFUxOBaVHth1JA', quarterly: 'price_1RrpTVRxsfrFUxOBI8u0CzXr', annual: 'price_1RrpTgRxsfrFUxOB9zGvcZW1' }
+    },
+    { 
+        id: 'ae3b5f31-df39-4228-9e05-970f9f62849d', name: 'MLB', icon: faBaseball,
+        prices: { monthly: 'price_1RrpV2RxsfrFUxOBztHI8Txz', quarterly: 'price_1RrpVKRxsfrFUxOBaPFvQgHs', annual: 'price_1RrpVTRxsfrFUxOB7TNIUac5' }
+    },
+    { 
+        id: '2ff62ab9-bb50-4d71-a723-a73fea2b8f3a', name: 'NFL', icon: faFootball,
+        prices: { monthly: 'price_1RrpUHRxsfrFUxOBO2k5IZPr', quarterly: 'price_1RrpUaRxsfrFUxOBVCy3kqRb', annual: 'price_1RrpUmRxsfrFUxOBhZtXtdxP' }
+    }
 ];
 
-// --- TODO: Replace these placeholder IDs with your actual Stripe Price IDs ---
-// You can find these in your Stripe Dashboard under Products > (Your Product) > Pricing.
-const priceIdMap = {
-    monthly: {
-        1: 'price_1Rr43lRxsfrFUxOBtcPwuaWY', // 1 Sport Plan - Monthly
-        2: 'price_1Rr45rRxsfrFUxOB02kgSpii', // 2 Sports Plan - Monthly
-        3: 'price_1Rr478RxsfrFUxOBjccy8ayq', // 3 Sports Plan - Monthly
-        4: 'price_1Rr485RxsfrFUxOBILPvyyZG', // 4 Sports Plan - Monthly
-    },
-    quarterly: {
-        1: 'price_1Rr44ARxsfrFUxOBjDsESZo4', // 1 Sport Plan - Quarterly
-        2: 'price_1Rr46DRxsfrFUxOB8MnQJL3p', // 2 Sports Plan - Quarterly
-        3: 'price_1Rr47YRxsfrFUxOBdvG2I6K1', // 3 Sports Plan - Quarterly
-        4: 'price_1Rr48ORxsfrFUxOB6HHgg3oB', // 4 Sports Plan - Quarterly
-    },
-    annual: {
-        1: 'price_1Rr450RxsfrFUxOBkD43aZ6F', // 1 Sport Plan - Annual
-        2: 'price_1Rr46TRxsfrFUxOBcvW77sdq', // 2 Sports Plan - Annual
-        3: 'price_1Rr47lRxsfrFUxOBpykMOV8z', // 3 Sports Plan - Annual
-        4: 'price_1Rr48iRxsfrFUxOB7zukuqBG', // 4 Sports Plan - Annual
-    }
-};
-// --------------------------------------------------------------------------
-
-// Load the Stripe instance
 const stripePromise = loadStripe(process.env.REACT_APP_STRIPE_PUBLISHABLE_KEY);
 
 export const SubscriptionView = () => {
@@ -45,6 +33,9 @@ export const SubscriptionView = () => {
     const [selectedSports, setSelectedSports] = useState(new Set());
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState('');
+    const [successMessage, setSuccessMessage] = useState('');
+    const { subscription } = useSubscription();
+    const ownedSportIds = new Set(subscription.sportsAccess || []);
 
     const toggleSportSelection = (sportId) => {
         const newSelection = new Set(selectedSports);
@@ -56,33 +47,45 @@ export const SubscriptionView = () => {
         setSelectedSports(newSelection);
     };
 
+    // --- UPDATED SUMMARY LOGIC ---
+    // Correctly calculates bundle discounts for both new and existing customers.
     const summary = useMemo(() => {
-        // This logic is the same as before
-        const pricing = {
-            monthly:   { 1: 35.00, 2: 60.00, 3: 69.00, 4: 85.00 },
-            quarterly: { 1: 89.25, 2: 144.00, 3: 155.25, 4: 178.50 },
-            annual:    { 1: 210.00, 2: 360.00, 3: 414.00, 4: 459.00 }
-        };
-        const count = selectedSports.size;
-        if (count === 0) return null;
-        let planName = '';
-        if (count === 1) planName = 'Plano Foco';
-        else if (count >= 2 && count < 4) planName = 'Plano Estrategista';
-        else if (count === 4) planName = 'Plano All-Pro';
-        const finalPrice = pricing[billingCycle][count] || 0;
-        let undiscountedPrice = 0;
-        let billingText = '';
-        if (billingCycle === 'monthly') { undiscountedPrice = pricing.monthly[1] * count; billingText = 'por mês'; } 
-        else if (billingCycle === 'quarterly') { undiscountedPrice = pricing.monthly[1] * count * 3; billingText = 'por trimestre'; } 
-        else if (billingCycle === 'annual') { undiscountedPrice = pricing.monthly[1] * count * 12; billingText = 'por ano'; }
-        const totalDiscount = undiscountedPrice - finalPrice;
-        const discountPercentage = totalDiscount > 0 ? (totalDiscount / undiscountedPrice) * 100 : 0;
-        return { planName, count, finalPrice, undiscountedPrice, totalDiscount, discountPercentage, billingText };
-    }, [selectedSports, billingCycle]);
+        const isExistingSubscriber = subscription.status === 'active';
+        const count = isExistingSubscriber ? selectedSports.size : ownedSportIds.size + selectedSports.size;
 
-    // --- UPDATED: Handle Checkout Function ---
+        if (count === 0) return null;
+
+        const basePrices = { monthly: 35.00, quarterly: 89.25, annual: 210.00 };
+        const bundlePrices = {
+            monthly: { 1: 35.00, 2: 60.00, 3: 69.00, 4: 85.00 },
+            quarterly: { 1: 89.25, 2: 144.00, 3: 155.25, 4: 178.50 },
+            annual: { 1: 210.00, 2: 360.00, 3: 414.00, 4: 459.00 }
+        };
+        
+        const cartCount = selectedSports.size;
+        const undiscountedPrice = basePrices[billingCycle] * cartCount;
+        const finalPrice = bundlePrices[billingCycle][cartCount] || 0;
+        const totalDiscount = undiscountedPrice - finalPrice;
+        
+        let planName = '';
+        if (isExistingSubscriber) {
+            planName = 'Adicionar Esporte(s)';
+        } else {
+            if (count === 1) planName = 'Plano Foco';
+            else if (count >= 2 && count < 4) planName = 'Plano Estrategista';
+            else if (count >= 4) planName = 'Plano All-Pro';
+        }
+        
+        const billingTextMap = { monthly: 'por mês', quarterly: 'por trimestre', annual: 'por ano' };
+        
+        return { planName, count: cartCount, finalPrice, undiscountedPrice, totalDiscount, billingText: billingTextMap[billingCycle] };
+    }, [selectedSports, billingCycle, subscription.status, ownedSportIds]);
+
+    // --- UPDATED CHECKOUT HANDLER ---
+    // Now calls the correct backend function with the correct data.
     const handleCheckout = async () => {
         setError('');
+        setSuccessMessage('');
         setLoading(true);
 
         if (selectedSports.size === 0) {
@@ -92,37 +95,45 @@ export const SubscriptionView = () => {
         }
 
         try {
-            const priceId = priceIdMap[billingCycle][selectedSports.size];
-            if (!priceId || priceId.includes('...')) {
-                throw new Error("Plano de preços não configurado. Por favor, adicione os Price IDs de seu Stripe Dashboard.");
+            const { data: { session }, error: sessionError } = await supabase.auth.refreshSession();
+            if (sessionError) throw sessionError;
+            if (!session) throw new Error("Usuário não autenticado. Por favor, faça login novamente.");
+
+            const isExistingSubscriber = subscription.status === 'active';
+            const newSportIds = Array.from(selectedSports);
+
+            if (isExistingSubscriber) {
+                // --- FLOW FOR EXISTING SUBSCRIBERS ---
+                // Calls 'add-sport-to-subscription' ONCE with an array of new sports.
+                const { error: addOnError } = await supabase.functions.invoke('add-sport-to-subscription', {
+                    headers: { 'Authorization': `Bearer ${session.access_token}` },
+                    body: { sportIds: newSportIds, billingCycle: billingCycle },
+                });
+                if (addOnError) throw addOnError;
+
+                setSuccessMessage("Esporte(s) adicionado(s) com sucesso! A sua página irá atualizar em breve.");
+                setTimeout(() => window.location.reload(), 3000);
+
+            } else {
+                // --- FLOW FOR NEW USERS ---
+                // Combines owned (trial) and selected sports for the initial bundle purchase.
+                const finalSportIds = Array.from(new Set([...ownedSportIds, ...newSportIds]));
+                
+                const { data, error } = await supabase.functions.invoke('create-checkout-session', {
+                    headers: { 'Authorization': `Bearer ${session.access_token}` },
+                    body: { sportIds: finalSportIds, billingCycle: billingCycle },
+                });
+
+                if (error) throw error;
+
+                if (data.sessionId) {
+                    const stripe = await stripePromise;
+                    const result = await stripe.redirectToCheckout({ sessionId: data.sessionId });
+                    if (result.error) setError(result.error.message);
+                } else {
+                    throw new Error("Resposta inesperada do servidor.");
+                }
             }
-
-            // Explicitly get the user's session token to ensure it's sent.
-            const { data: { session } } = await supabase.auth.getSession();
-            if (!session) {
-                throw new Error("Usuário não autenticado. Por favor, faça login novamente.");
-            }
-
-            // Call our secure Edge Function with the authorization header set
-            const { data, error } = await supabase.functions.invoke('create-checkout-session', {
-                headers: {
-                    'Authorization': `Bearer ${session.access_token}`,
-                },
-                body: { 
-                    priceIds: [priceId],
-                    sportIds: Array.from(selectedSports)
-                },
-            });
-
-            if (error) throw error;
-
-            const stripe = await stripePromise;
-            const result = await stripe.redirectToCheckout({ sessionId: data.sessionId });
-
-            if (result.error) {
-                setError(result.error.message);
-            }
-
         } catch (error) {
             console.error("Checkout Error:", error);
             setError(error.message);
@@ -133,6 +144,7 @@ export const SubscriptionView = () => {
 
     return (
         <div className="min-h-screen flex flex-col items-center justify-center p-4 sm:p-6 lg:p-8 text-slate-200">
+            {/* The rest of your JSX remains the same */}
             <div className="text-center mb-8">
                 <h2 className="text-3xl font-bold text-white">Monte seu plano com total flexibilidade</h2>
                 <p className="text-slate-400 mt-2 max-w-2xl mx-auto">Escolha os esportes que você ama e pague apenas pelo que usar.</p>
@@ -152,12 +164,28 @@ export const SubscriptionView = () => {
                     <div className="mt-8">
                         <h3 className="text-lg font-semibold text-white mb-3">2. Selecione os esportes</h3>
                         <div className="grid grid-cols-2 sm:grid-cols-4 gap-4">
-                            {sportsData.map(sport => (
-                                <div key={sport.key} onClick={() => toggleSportSelection(sport.id)} className={`sport-card bg-slate-800 rounded-lg p-4 text-center flex flex-col items-center justify-center border-2 transition-all cursor-pointer ${selectedSports.has(sport.id) ? 'border-sky-400 bg-sky-900/20' : 'border-slate-700 hover:border-slate-500'}`}>
-                                    <FontAwesomeIcon icon={sport.icon} className={`text-3xl mb-2 ${selectedSports.has(sport.id) ? 'text-sky-400' : 'text-slate-400'}`} />
-                                    <span className="font-semibold text-sm text-white">{sport.name}</span>
-                                </div>
-                            ))}
+                            {sportsData.map(sport => {
+                                const isOwned = ownedSportIds.has(sport.id);
+                                const isSelected = selectedSports.has(sport.id);
+                                const cardClasses = isOwned ? 'border-green-500 bg-slate-700/50 opacity-60 cursor-not-allowed' : isSelected ? 'border-sky-400 bg-sky-900/20 cursor-pointer' : 'border-slate-700 hover:border-slate-500 cursor-pointer';
+                                const iconClasses = isOwned ? 'text-green-400' : isSelected ? 'text-sky-400' : 'text-slate-400';
+
+                                return (
+                                    <div 
+                                        key={sport.id}
+                                        onClick={() => !isOwned && toggleSportSelection(sport.id)} 
+                                        className={`relative sport-card bg-slate-800 rounded-lg p-4 text-center flex flex-col items-center justify-center border-2 transition-all ${cardClasses}`}
+                                    >
+                                        {isOwned && (
+                                            <div className="absolute top-1 right-1 bg-green-500 text-white text-xs font-bold px-2 py-0.5 rounded-full z-10">
+                                                Adquirido
+                                            </div>
+                                        )}
+                                        <FontAwesomeIcon icon={sport.icon} className={`text-3xl mb-2 ${iconClasses}`} />
+                                        <span className="font-semibold text-sm text-white">{sport.name}</span>
+                                    </div>
+                                );
+                            })}
                         </div>
                     </div>
                 </div>
@@ -177,21 +205,18 @@ export const SubscriptionView = () => {
                                         <span className="text-slate-300">Plano</span>
                                         <span className="font-semibold text-white">{summary.planName}</span>
                                     </div>
-                                    <p className="text-xs text-slate-400">{summary.count} pacote{summary.count > 1 ? 's' : ''} de esporte{summary.count > 1 ? 's' : ''}</p>
+                                    <p className="text-xs text-slate-400">{summary.count} novo(s) esporte(s) selecionado(s)</p>
                                 </div>
                                 <div className="border-t border-slate-700 my-2"></div>
                                 {summary.totalDiscount > 0.01 && (
                                     <div>
                                         <div className="flex justify-between items-center text-slate-400">
-                                            <span>Preço Original</span>
+                                            <span>Subtotal</span>
                                             <span className="line-through">R$ {summary.undiscountedPrice.toFixed(2).replace('.', ',')}</span>
                                         </div>
                                         <div className="flex justify-between items-start text-green-400 font-semibold">
-                                            <span>Você economiza</span>
-                                            <div className="text-right">
-                                                <span>R$ {summary.totalDiscount.toFixed(2).replace('.', ',')}</span>
-                                                <span className="text-xs block font-normal">({Math.round(summary.discountPercentage)}% de desconto)</span>
-                                            </div>
+                                            <span>Desconto do Pacote</span>
+                                            <span>- R$ {summary.totalDiscount.toFixed(2).replace('.', ',')}</span>
                                         </div>
                                     </div>
                                 )}
@@ -208,6 +233,7 @@ export const SubscriptionView = () => {
                                     {loading ? 'Aguarde...' : 'Assinar Agora'}
                                 </button>
                                 {error && <p className="text-red-500 text-sm text-center mt-2">{error}</p>}
+                                {successMessage && <p className="text-green-500 text-sm text-center mt-2">{successMessage}</p>}
                             </div>
                         </div>
                     )}
@@ -216,3 +242,5 @@ export const SubscriptionView = () => {
         </div>
     );
 };
+
+export default SubscriptionView;

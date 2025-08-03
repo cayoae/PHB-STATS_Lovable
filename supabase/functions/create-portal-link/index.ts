@@ -11,6 +11,7 @@ const stripe = new Stripe(Deno.env.get('STRIPE_SECRET_KEY')!, {
 })
 
 const supabaseUrl = Deno.env.get('SUPABASE_URL')!
+const supabaseAnonKey = Deno.env.get('SUPABASE_ANON_KEY')!
 
 serve(async (req) => {
   if (req.method === 'OPTIONS') {
@@ -18,26 +19,35 @@ serve(async (req) => {
   }
 
   try {
-    const supabaseClient = createClient(supabaseUrl, Deno.env.get('SUPABASE_ANON_KEY')!, {
-        global: { headers: { Authorization: req.headers.get('Authorization')! } }
+    // --- FIX: Use the most reliable method to get the user ---
+    const authHeader = req.headers.get('Authorization')!
+    const token = authHeader.replace('Bearer ', '')
+    
+    // Create a stateless client
+    const supabaseClient = createClient(supabaseUrl, supabaseAnonKey, {
+        auth: { persistSession: false }
     })
-    const { data: { user } } = await supabaseClient.auth.getUser()
+    
+    // Get the user directly from the provided token
+    const { data: { user } } = await supabaseClient.auth.getUser(token)
     if (!user) throw new Error("User not found.");
 
-    // Get the customer_id from your subscriptions table
-    const { data: sub, error } = await supabaseClient
+    // Get the customer_id from your subscriptions table using an admin client
+    const supabaseAdmin = createClient(supabaseUrl, Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!)
+    const { data: sub, error } = await supabaseAdmin
       .from('subscriptions')
       .select('customer_id')
       .eq('user_id', user.id)
       .single()
+
     if (error) throw error;
-    if (!sub || !sub.customer_id) throw new Error("Customer not found in subscriptions.");
+    if (!sub || !sub.customer_id) throw new Error("Customer ID not found for this user.");
     
     const { customer_id } = sub;
 
     const portalSession = await stripe.billingPortal.sessions.create({
       customer: customer_id,
-      return_url: `${Deno.env.get('SITE_URL')!}/wnba`, // Redirect back to your app
+      return_url: `${Deno.env.get('SITE_URL')!}/wnba`,
     })
 
     return new Response(JSON.stringify({ url: portalSession.url }), {
@@ -45,6 +55,9 @@ serve(async (req) => {
       status: 200,
     })
   } catch (error) {
-    return new Response(JSON.stringify({ error: error.message }), { status: 400, headers: { ...corsHeaders, 'Content-Type': 'application/json' } })
+    return new Response(JSON.stringify({ error: error.message }), { 
+      status: 400, 
+      headers: { ...corsHeaders, 'Content-Type': 'application/json' } 
+    })
   }
 })
